@@ -2,7 +2,7 @@
 /**
  * Rounders-Style Right Sidebar
  * Includes: About Me, Dynamic Widgets / Fallbacks, Standalone Blogroll,
- * License / Custom HTML Block (CC BY-SA 4.0 default), and Meta (Login / Logout).
+ * License / Custom HTML Block (CC BY-NC-SA 4.0 default), and Meta (Login / Logout).
  *
  * @package Retro_Rounders
  */
