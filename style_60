@@ -1,0 +1,2408 @@
+/*
+Theme Name: Retro Rounders
+Theme URI: https://example.com/retro-rounders
+Author: Custom Retro Design
+Author URI: https://example.com
+Description: A lightweight, zero-Bootstrap, two-column narrow WordPress theme styled in 1960s Mid-Century Modern & Swiss International Typographic aesthetics (Dieter Rams Braun matte hardware, Penguin paperbacks, Blue Note overprint ink, and strict Swiss grid discipline).
+Version: 2.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: retro-rounders
+Tags: two-columns, right-sidebar, custom-menu, threaded-comments, blog, swiss, mid-century, lightweight
+*/
+
+/* ==========================================================================
+   1. Design Tokens (1960s Mid-Century Modern & Swiss International Style)
+   ========================================================================== */
+:root {
+  /* Honest Matte Paper & Hardware Surfaces */
+  --rr-paper:       #FAF7F0; /* 300gsm uncoated warm milk-white cotton paper */
+  --rr-card:        #FFFDF9; /* Crisp warm matte print sheet */
+  --rr-linen:       #EFECE1; /* Archival warm linen / index strip */
+  --rr-aluminum:    #DDD8CC; /* Dieter Rams Braun brushed anodized aluminum */
+  --rr-desk:        #E5E0D3; /* Architectural drafting table stone */
+
+  /* 1960s High-Saturation Warm Organic Pigments */
+  --rr-vermilion:   #C9351E; /* Swiss Vermilion Red (Braun switch, active rules) */
+  --rr-persimmon:   #DF6D2D; /* Penguin Paperback Caramel Persimmon Orange */
+  --rr-mustard:     #DFA528; /* Mid-Century Warm Mustard Ochre */
+  --rr-olive:       #5A6D30; /* Avocado / Olive Foliage Green */
+  --rr-peacock:     #176B7A; /* Blue Note / Saul Bass Peacock Teal */
+  --rr-peacock-lt:  #D7E7E9; /* Soft overprint teal tint */
+
+  /* Offset Press Ink & Dark Braun Console */
+  --rr-ink:         #181816; /* Rich matte offset charcoal ink */
+  --rr-ink-soft:    #56534A; /* Warm graphite slate */
+  --rr-dark-screen: #1E1E1B; /* Matte charcoal Braun instrument panel */
+
+  /* Backward-compatible token aliases for inline theme template styles */
+  --rr-cream:       var(--rr-paper);
+  --rr-cream-light: var(--rr-card);
+  --rr-lavender:    var(--rr-peacock);
+  --rr-lavender-lt: var(--rr-peacock-lt);
+  --rr-apricot:     var(--rr-mustard);
+  --rr-pink:        var(--rr-persimmon);
+  --rr-lime:        var(--rr-olive);
+
+  /* Authentic 1960s Material Textures (Matte Aluminum & Offset Overprint) */
+  --rr-brushed-metal: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.26) 0px,
+    rgba(255, 255, 255, 0.26) 1px,
+    rgba(24, 24, 22, 0.035) 1px,
+    rgba(24, 24, 22, 0.035) 2px
+  );
+  --rr-paper-tooth:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)' opacity='0.032'/%3E%3C/svg%3E");
+  /* 0.5mm Offset Lithography Overprint Registration Shadows */
+  --rr-overprint-sm:  2px 2px 0 rgba(23, 107, 122, 0.82), 3.5px 3.5px 0 rgba(223, 165, 40, 0.72);
+  --rr-overprint-md:  3px 3px 0 rgba(23, 107, 122, 0.80), 5.5px 5.5px 0 rgba(223, 165, 40, 0.68);
+  --rr-overprint-ink: 1.5px 0 0 rgba(23, 107, 122, 0.26), -1px 1px 0 rgba(223, 165, 40, 0.36);
+
+  /* Layout: Traditional Narrow Swiss Grid Proportions */
+  --rr-max-width:     880px;
+  --rr-sidebar-width: 244px;
+  --rr-gap:           20px;
+  --rr-border:        1.5px solid var(--rr-ink);
+  --rr-border-thin:   1px solid var(--rr-ink);
+  --rr-rule-heavy:    2px solid var(--rr-ink);
+  --rr-shadow:        2px 2px 0 var(--rr-ink);
+  --rr-radius:        0px;
+
+  /* Typography: Golden Age of Helvetica / Akzidenz-Grotesk + Braun Instrument Mono */
+  --rr-font-display: "Helvetica Neue", Helvetica, "Neue Haas Grotesk", "Liberation Sans", Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --rr-font-body:    "Helvetica Neue", Helvetica, "Neue Haas Grotesk", "Liberation Sans", Arial, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --rr-font-mono:    "IBM Plex Mono", "SFMono-Regular", "Space Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+}
+
+/* ==========================================================================
+   2. Lightweight Reset & Swiss Typographic Base
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 15px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px 44px;
+  overflow-x: clip;
+  background-color: var(--rr-desk);
+  /* Strict Swiss architectural hairline grid (clean matte drafting paper) */
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 22, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 22, 0.055) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--rr-ink);
+  font-family: var(--rr-font-body);
+  line-height: 1.74;
+  -webkit-font-smoothing: antialiased;
+  word-wrap: break-word;
+}
+
+a {
+  color: var(--rr-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rr-peacock);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+a:hover,
+a:focus-visible {
+  background-color: rgba(223, 165, 40, 0.42);
+  color: var(--rr-ink);
+  outline: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--rr-font-display);
+  font-weight: 700;
+  color: var(--rr-ink);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  margin-top: 1.45em;
+  margin-bottom: 0.55em;
+}
+
+p {
+  margin: 0 0 1.1em;
+}
+
+hr {
+  border: 0;
+  border-top: var(--rr-rule-heavy);
+  margin: 1.6em 0;
+}
+
+blockquote {
+  margin: 1.3em 0;
+  padding: 13px 16px;
+  background-color: var(--rr-linen);
+  background-image: var(--rr-paper-tooth);
+  border: var(--rr-border-thin);
+  border-left: 4px solid var(--rr-vermilion);
+  font-size: 0.96em;
+  color: var(--rr-ink);
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.3em 0;
+  font-size: 0.91em;
+  background: var(--rr-card);
+  font-variant-numeric: tabular-nums;
+}
+
+th, td {
+  border: var(--rr-border-thin);
+  padding: 7px 10px;
+  text-align: left;
+}
+
+th {
+  background: var(--rr-linen);
+  border-bottom: var(--rr-rule-heavy);
+  font-family: var(--rr-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.screen-reader-text {
+  border: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  word-wrap: normal !important;
+}
+
+/* ==========================================================================
+   3. Mid-Century Braun Console & Swiss Sheet Outer Shell
+   ========================================================================== */
+.rr-browser-window {
+  position: relative;
+  max-width: var(--rr-max-width);
+  margin: 0 auto;
+  background-color: var(--rr-paper);
+  background-image: var(--rr-paper-tooth);
+  border: 2px solid var(--rr-ink);
+  /* Subtle two-plate offset lithography registration shadow (Peacock + Mustard) */
+  box-shadow: 5px 5px 0 rgba(24, 24, 22, 0.88), 9px 9px 0 rgba(223, 165, 40, 0.52);
+}
+
+/* Top Title Bar: Dieter Rams Brushed Anodized Aluminum Panel */
+.rr-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 14px;
+  background-color: var(--rr-aluminum);
+  background-image: var(--rr-brushed-metal);
+  color: var(--rr-ink);
+  border-bottom: var(--rr-border);
+  font-family: var(--rr-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.rr-titlebar-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rr-window-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+/* Braun Matte Hardware Indicator Disks (Vermilion, Mustard, Olive) */
+.rr-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--rr-ink);
+  display: inline-block;
+}
+
+.rr-dot--pink    { background: var(--rr-vermilion); }
+.rr-dot--apricot { background: var(--rr-mustard); }
+.rr-dot--lime    { background: var(--rr-olive); }
+
+/* Toolbar + Archival Index Tabs Bar (Matte Warm Linen) */
+.rr-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px 0;
+  background-color: var(--rr-linen);
+  background-image: var(--rr-paper-tooth);
+  border-bottom: var(--rr-border);
+  flex-wrap: wrap;
+}
+
+.rr-toolbar-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 7px;
+  flex-shrink: 0;
+}
+
+.rr-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: var(--rr-card);
+  border: var(--rr-border-thin);
+  color: var(--rr-ink);
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.rr-icon-btn:hover {
+  background: var(--rr-ink);
+  color: var(--rr-paper);
+  border-color: var(--rr-ink);
+}
+
+/* Square-Cut Swiss Archival Index Tabs (Zero Hover Shift) */
+.rr-nav-wrap {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+}
+
+.rr-nav-toggle {
+  display: none;
+  margin-bottom: 7px;
+  padding: 4px 10px;
+  font-family: var(--rr-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: var(--rr-ink);
+  border: var(--rr-border-thin);
+  color: var(--rr-paper);
+  cursor: pointer;
+}
+
+.rr-tabs-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  align-items: flex-end;
+}
+
+.rr-tabs-menu > li {
+  position: relative;
+}
+
+.rr-tabs-menu > li > a {
+  display: block;
+  padding: 6px 14px;
+  font-family: var(--rr-font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  text-decoration: none;
+  background-color: var(--rr-aluminum);
+  color: var(--rr-ink);
+  border: var(--rr-border);
+  border-bottom: 0;
+  border-radius: 0;
+  position: relative;
+  top: 1.5px;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+/* Subtle Mid-Century Color-Coded Top Cap Stripes on Inactive Archival Tabs */
+.rr-tabs-menu > li:nth-child(4n+1) > a { box-shadow: inset 0 3px 0 var(--rr-peacock); }
+.rr-tabs-menu > li:nth-child(4n+2) > a { box-shadow: inset 0 3px 0 var(--rr-persimmon); }
+.rr-tabs-menu > li:nth-child(4n+3) > a { box-shadow: inset 0 3px 0 var(--rr-olive); }
+.rr-tabs-menu > li:nth-child(4n+4) > a { box-shadow: inset 0 3px 0 var(--rr-mustard); }
+
+/* Active Tab merges cleanly into the cotton paper canvas with Swiss Vermilion rule */
+.rr-tabs-menu > li.current-menu-item > a,
+.rr-tabs-menu > li.current_page_item > a,
+.rr-tabs-menu > li.rr-tab-current > a {
+  background-color: var(--rr-paper);
+  color: var(--rr-ink);
+  box-shadow: inset 0 3px 0 var(--rr-vermilion), 0 2px 0 var(--rr-paper);
+}
+
+.rr-tabs-menu > li.rr-tab-current > a {
+  max-width: 210px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* External link tabs show clean monospace arrow (opens in _blank) */
+.rr-tabs-menu > li.rr-tab-external > a::after {
+  content: " ↗";
+  font-family: var(--rr-font-mono);
+  font-size: 0.72em;
+  opacity: 0.72;
+}
+
+/* Pure matte ink-shift hover — zero padding/height jump */
+.rr-tabs-menu > li > a:hover,
+.rr-tabs-menu > li > a:focus-visible {
+  background-color: var(--rr-ink);
+  color: var(--rr-paper);
+}
+
+.rr-tabs-menu > li.current-menu-item > a:hover,
+.rr-tabs-menu > li.current_page_item > a:hover {
+  background-color: var(--rr-paper);
+  color: var(--rr-vermilion);
+}
+
+/* Submenu dropdowns (strict Swiss flat card) */
+.rr-tabs-menu .sub-menu {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  min-width: 168px;
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  background: var(--rr-card);
+  border: var(--rr-border);
+  box-shadow: 3px 3px 0 rgba(24, 24, 22, 0.18);
+  z-index: 40;
+}
+
+.rr-tabs-menu li:hover > .sub-menu,
+.rr-tabs-menu li:focus-within > .sub-menu {
+  display: block;
+}
+
+.rr-tabs-menu .sub-menu a {
+  display: block;
+  padding: 5px 12px;
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.rr-tabs-menu .sub-menu a:hover {
+  background: var(--rr-mustard);
+  color: var(--rr-ink);
+}
+
+.rr-toolbar-arrows {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-bottom: 7px;
+  flex-shrink: 0;
+}
+
+/* Asymmetrical Swiss Masthead + 5-Color Offset Proofing Strip */
+.rr-masthead {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 22px 20px;
+  border-bottom: var(--rr-rule-heavy);
+  background: transparent;
+}
+
+/* 1960s Offset Print Color-Control Proof Strip along the bottom of Masthead */
+.rr-masthead::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--rr-vermilion) 0% 20%,
+    var(--rr-persimmon) 20% 40%,
+    var(--rr-mustard)   40% 60%,
+    var(--rr-olive)     60% 80%,
+    var(--rr-peacock)   80% 100%
+  );
+}
+
+.rr-brand {
+  min-width: 0;
+}
+
+.rr-site-title {
+  margin: 0;
+  font-family: var(--rr-font-display);
+  font-weight: 800;
+  font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.rr-site-title a {
+  color: var(--rr-ink);
+  /* Subtle 0.5mm cyan/mustard offset lithograph plate registration echo */
+  text-shadow: var(--rr-overprint-ink);
+  text-decoration: none;
+  display: inline-block;
+  padding: 0;
+}
+
+.rr-site-title a:hover {
+  background: transparent;
+  color: var(--rr-vermilion);
+}
+
+.rr-site-tagline {
+  margin: 7px 0 0;
+  font-family: var(--rr-font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: var(--rr-ink-soft);
+}
+
+/* Saul Bass / Blue Note Overprint Index Plaque */
+.rr-masthead-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  background: var(--rr-peacock);
+  color: var(--rr-paper);
+  border: var(--rr-border);
+  box-shadow: 3px 3px 0 var(--rr-mustard);
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   4. Two-Column Swiss Grid Workspace (Zero Bootstrap)
+   ========================================================================== */
+.rr-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--rr-sidebar-width);
+  gap: var(--rr-gap);
+  padding: 22px 22px 30px;
+  align-items: start;
+}
+
+.rr-main {
+  min-width: 0;
+}
+
+.rr-sidebar {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ==========================================================================
+   5. Posts & Mid-Century Penguin / Swiss Editorial Cards
+   ========================================================================== */
+.rr-archive-banner {
+  margin-bottom: 18px;
+  padding: 12px 15px;
+  background: var(--rr-peacock);
+  color: var(--rr-paper);
+  border: var(--rr-border);
+  box-shadow: 3px 3px 0 var(--rr-mustard);
+}
+
+.rr-archive-banner h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--rr-paper);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.rr-archive-desc {
+  margin: 5px 0 0;
+  font-size: 0.86rem;
+  color: var(--rr-peacock-lt);
+}
+
+.rr-post {
+  margin-bottom: 24px;
+  background: var(--rr-card);
+  border: var(--rr-border);
+  box-shadow: 3px 3px 0 rgba(24, 24, 22, 0.14);
+}
+
+.rr-post:last-of-type {
+  margin-bottom: 20px;
+}
+
+/* Penguin / Braun Tabular Date Ribbon across top of post */
+.rr-post-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--rr-linen);
+  border-bottom: var(--rr-border);
+  border-left: 5px solid var(--rr-mustard);
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rr-post-topbar a {
+  text-decoration: none;
+}
+
+.rr-post.sticky .rr-post-topbar {
+  background: var(--rr-vermilion);
+  border-left-color: var(--rr-ink);
+  color: var(--rr-paper);
+}
+
+.rr-post.sticky .rr-post-topbar a {
+  color: var(--rr-paper);
+}
+
+.rr-post-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rr-sticky-tag {
+  padding: 1px 6px;
+  background: var(--rr-ink);
+  color: var(--rr-paper);
+  font-size: 0.68rem;
+  letter-spacing: 0.07em;
+}
+
+.rr-post-body {
+  padding: 20px 22px 16px;
+}
+
+.rr-post-title {
+  margin: 0 0 10px;
+  font-size: 1.46rem;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+
+.rr-post-title a {
+  text-decoration: none;
+}
+
+.rr-post-title a:hover {
+  background: transparent;
+  color: var(--rr-vermilion);
+}
+
+.rr-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 16px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid rgba(24, 24, 22, 0.25);
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  color: var(--rr-ink-soft);
+}
+
+.rr-post-meta a {
+  color: var(--rr-ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.rr-post-meta a:hover {
+  background: rgba(223, 165, 40, 0.42);
+}
+
+.rr-post-thumb {
+  margin: 0 0 16px;
+  padding: 7px;
+  border: var(--rr-border-thin);
+  background: var(--rr-linen);
+  box-shadow: var(--rr-overprint-sm);
+  overflow: hidden;
+}
+
+.rr-post-thumb img {
+  width: 100%;
+  object-fit: cover;
+  border: var(--rr-border-thin);
+}
+
+.rr-entry-content {
+  font-size: 0.99rem;
+}
+
+.rr-entry-content h2 {
+  font-size: 1.22rem;
+  padding-bottom: 5px;
+  border-bottom: var(--rr-rule-heavy);
+}
+
+.rr-entry-content h3 {
+  font-size: 1.06rem;
+}
+
+.rr-entry-content ul,
+.rr-entry-content ol {
+  padding-left: 1.4em;
+  margin: 0 0 1.1em;
+}
+
+.rr-entry-content li {
+  margin-bottom: 0.35em;
+}
+
+/* Inline code (Matte Archival Linen Chip) */
+.rr-entry-content :not(pre) > code,
+.rr-comment-text :not(pre) > code {
+  font-family: var(--rr-font-mono);
+  font-size: 0.85em;
+  padding: 1px 5px;
+  background: var(--rr-linen);
+  border: 1px solid rgba(24, 24, 22, 0.45);
+  border-radius: 0;
+  color: var(--rr-vermilion);
+}
+
+/* Post Footer (Swiss Print Index Tags & Action Bar) */
+.rr-post-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 16px;
+  background: var(--rr-paper);
+  border-top: var(--rr-border-thin);
+  font-size: 0.8rem;
+}
+
+.rr-tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.rr-tags-list a {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--rr-linen);
+  color: var(--rr-ink);
+  border: var(--rr-border-thin);
+  font-family: var(--rr-font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Mid-century organic color-coded tag borders (clean matte overprint feel) */
+.rr-tags-list a:nth-child(4n+1) { border-left: 3px solid var(--rr-peacock); }
+.rr-tags-list a:nth-child(4n+2) { border-left: 3px solid var(--rr-persimmon); }
+.rr-tags-list a:nth-child(4n+3) { border-left: 3px solid var(--rr-olive); }
+.rr-tags-list a:nth-child(4n+4) { border-left: 3px solid var(--rr-mustard); }
+
+.rr-tags-list a:hover {
+  background: var(--rr-ink);
+  color: var(--rr-paper);
+}
+
+.rr-read-more {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--rr-ink);
+  color: var(--rr-paper);
+  border: var(--rr-border-thin);
+  box-shadow: 2px 2px 0 var(--rr-mustard);
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+.rr-read-more:hover {
+  background: var(--rr-vermilion);
+  color: var(--rr-paper);
+}
+
+.rr-read-more:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+/* Post Pagination & Single Prev/Next */
+.rr-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rr-pagination .page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 9px;
+  background: var(--rr-card);
+  border: var(--rr-border-thin);
+  font-family: var(--rr-font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rr-pagination .page-numbers.current {
+  background: var(--rr-vermilion);
+  border-color: var(--rr-ink);
+  color: var(--rr-paper);
+}
+
+.rr-pagination .page-numbers:hover:not(.current):not(.dots) {
+  background: var(--rr-mustard);
+  color: var(--rr-ink);
+}
+
+.rr-post-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.rr-post-nav a {
+  display: block;
+  padding: 11px 13px;
+  background: var(--rr-card);
+  border: var(--rr-border);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.rr-post-nav a:hover {
+  background: var(--rr-linen);
+  border-color: var(--rr-vermilion);
+}
+
+.rr-post-nav-label {
+  display: block;
+  font-family: var(--rr-font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.06em;
+  color: var(--rr-ink-soft);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.rr-post-nav-next {
+  text-align: right;
+}
+
+/* ==========================================================================
+   6. Rounders-Style Sidebar & Mid-Century Penguin / Swiss Modules
+   ========================================================================== */
+.rr-widget {
+  padding: 12px 13px;
+  background: var(--rr-card);
+  border: var(--rr-border);
+  box-shadow: 3px 3px 0 rgba(24, 24, 22, 0.14);
+  font-size: 0.86rem;
+  overflow: hidden;
+}
+
+/* Reset Gutenberg Block Widget wrappers so titlebars bleed flush to all card borders */
+.rr-widget .wp-block-group,
+.rr-widget .wp-block-group__inner-container,
+.rr-widget .wp-block-search {
+  margin: 0;
+  padding: 0;
+}
+
+.rr-widget .wp-block-group__inner-container > * + *,
+.rr-widget .wp-block-group > * + * {
+  margin-block-start: 0;
+}
+
+/* Unified Swiss Matte Titlebar for Classic & Gutenberg Block Widgets */
+.rr-widget .rr-widget-title,
+.rr-widget .wp-block-search__label,
+.rr-widget > :is(h2, h3, h4):first-child,
+.rr-widget .wp-block-group > :is(h2, h3, h4):first-child,
+.rr-widget .wp-block-group__inner-container > :is(h2, h3, h4):first-child,
+.rr-widget :is(h2, h3, h4).wp-block-heading {
+  display: block;
+  width: auto !important;
+  margin: -12px -13px 12px !important;
+  padding: 7px 12px !important;
+  font-family: var(--rr-font-display) !important;
+  font-size: 0.82rem !important;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--rr-ink);
+  border-bottom: var(--rr-border);
+  background-color: var(--rr-mustard);
+}
+
+/* Cycle sidebar headers across 4 authentic 1960s organic pigments */
+/* 1: Peacock Teal (warm milk-white ink) */
+.rr-sidebar .rr-widget:nth-child(4n+1) :is(.rr-widget-title, .wp-block-search__label, .wp-block-heading),
+.rr-sidebar .rr-widget:nth-child(4n+1) > :is(h2, h3, h4):first-child,
+.rr-sidebar .rr-widget:nth-child(4n+1) .wp-block-group > :is(h2, h3, h4):first-child,
+.rr-sidebar .rr-widget:nth-child(4n+1) .wp-block-group__inner-container > :is(h2, h3, h4):first-child {
+  background-color: var(--rr-peacock);
+  color: var(--rr-paper);
+}
+
+/* 2: Persimmon Orange (deep charcoal ink) */
+.rr-sidebar .rr-widget:nth-child(4n+2) :is(.rr-widget-title, .wp-block-search__label, .wp-block-heading),
+.rr-sidebar .rr-widget:nth-child(4n+2) > :is(h2, h3, h4):first-child,
+.rr-sidebar .rr-widget:nth-child(4n+2) .wp-block-group > :is(h2, h3, h4):first-child,
+.rr-sidebar .rr-widget:nth-child(4n+2) .wp-block-group__inner-container > :is(h2, h3, h4):first-child {
+  background-color: var(--rr-persimmon);
+  color: var(--rr-ink);
+}
+
+/* 3: Olive Green (warm milk-white ink) */
+.rr-sidebar .rr-widget:nth-child(4n+3) :is(.rr-widget-title, .wp-block-search__label, .wp-block-heading),
+.rr-sidebar .rr-widget:nth-child(4n+3) > :is(h2, h3, h4):first-child,
+.rr-sidebar .rr-widget:nth-child(4n+3) .wp-block-group > :is(h2, h3, h4):first-child,
+.rr-sidebar .rr-widget:nth-child(4n+3) .wp-block-group__inner-container > :is(h2, h3, h4):first-child {
+  background-color: var(--rr-olive);
+  color: var(--rr-paper);
+}
+
+/* 4: Mustard Ochre (deep charcoal ink) */
+.rr-sidebar .rr-widget:nth-child(4n+4) :is(.rr-widget-title, .wp-block-search__label, .wp-block-heading),
+.rr-sidebar .rr-widget:nth-child(4n+4) > :is(h2, h3, h4):first-child,
+.rr-sidebar .rr-widget:nth-child(4n+4) .wp-block-group > :is(h2, h3, h4):first-child,
+.rr-sidebar .rr-widget:nth-child(4n+4) .wp-block-group__inner-container > :is(h2, h3, h4):first-child {
+  background-color: var(--rr-mustard);
+  color: var(--rr-ink);
+}
+
+.rr-profile-card {
+  background: var(--rr-card);
+}
+
+/* Lists in Classic & Block Widgets (ul + ol for wp-block-latest-comments) */
+.rr-widget ul,
+.rr-widget ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rr-widget li {
+  margin: 0;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(24, 24, 22, 0.16);
+  line-height: 1.45;
+}
+
+.rr-widget li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.rr-widget li a {
+  text-decoration: none;
+}
+
+.rr-widget li a:hover {
+  background: rgba(223, 165, 40, 0.4);
+}
+
+/* WordPress Core Search Block */
+.rr-widget .wp-block-search__inside-wrapper {
+  display: flex;
+  align-items: stretch;
+  border: var(--rr-border) !important;
+  background: var(--rr-paper);
+  padding: 0 !important;
+  gap: 0;
+}
+
+.rr-widget .wp-block-search__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0 !important;
+  background: transparent;
+  padding: 6px 8px;
+  font-family: var(--rr-font-body);
+  font-size: 0.84rem;
+  color: var(--rr-ink);
+  line-height: 1.4;
+}
+
+.rr-widget .wp-block-search__input:focus {
+  outline: none;
+  background: #FFFFFF;
+}
+
+.rr-widget .wp-block-search__button {
+  flex-shrink: 0;
+  margin: 0 !important;
+  padding: 6px 10px !important;
+  border: 0 !important;
+  border-left: var(--rr-border) !important;
+  border-radius: 0 !important;
+  background: var(--rr-ink) !important;
+  color: var(--rr-paper) !important;
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.rr-widget .wp-block-search__button:hover {
+  background: var(--rr-vermilion) !important;
+  color: var(--rr-paper) !important;
+}
+
+/* WordPress Core Latest Comments & Latest Posts Blocks */
+.rr-widget ol.wp-block-latest-comments {
+  padding-left: 0 !important;
+  margin: 0 !important;
+}
+
+.rr-widget .wp-block-latest-comments__comment {
+  margin: 0 !important;
+  padding: 6px 0 !important;
+  line-height: 1.45;
+  border-bottom: 1px solid rgba(24, 24, 22, 0.16);
+}
+
+.rr-widget .wp-block-latest-comments__comment:last-child {
+  border-bottom: 0;
+  padding-bottom: 0 !important;
+}
+
+.rr-widget .wp-block-latest-comments__comment-meta {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  margin-left: 0 !important;
+}
+
+.rr-widget .wp-block-latest-comments__comment-author {
+  font-weight: 700;
+}
+
+.rr-widget .wp-block-latest-comments__comment-date,
+.rr-widget .wp-block-latest-posts__post-date {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--rr-font-mono);
+  font-size: 0.69rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--rr-ink-soft);
+}
+
+.rr-widget .wp-block-latest-comments__comment-excerpt p {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--rr-ink-soft);
+}
+
+/* Rounders Signature "About Me" Profile Card */
+.rr-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.rr-profile-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: var(--rr-border);
+  background: var(--rr-mustard);
+  box-shadow: 2px 2px 0 var(--rr-peacock);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.rr-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rr-profile-name {
+  font-family: var(--rr-font-display);
+  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.rr-profile-role {
+  font-family: var(--rr-font-mono);
+  font-size: 0.7rem;
+  color: var(--rr-ink-soft);
+}
+
+.rr-profile-bio {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.58;
+}
+
+/* Classic Search Form */
+.rr-search-form {
+  display: flex;
+  align-items: stretch;
+  border: var(--rr-border);
+  background: var(--rr-paper);
+}
+
+.rr-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 6px 8px;
+  font-family: var(--rr-font-body);
+  font-size: 0.84rem;
+  color: var(--rr-ink);
+}
+
+.rr-search-input:focus {
+  outline: none;
+  background: #FFFFFF;
+}
+
+.rr-search-btn {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border: 0;
+  border-left: var(--rr-border);
+  background: var(--rr-ink);
+  color: var(--rr-paper);
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.rr-search-btn:hover {
+  background: var(--rr-vermilion);
+  color: var(--rr-paper);
+}
+
+/* Tag Cloud in Sidebar */
+.tagcloud,
+.wp-block-tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+}
+
+.tagcloud a,
+.wp-block-tag-cloud a {
+  font-size: 0.74rem !important;
+  font-family: var(--rr-font-mono);
+  padding: 2px 7px;
+  border: var(--rr-border-thin);
+  background: var(--rr-paper);
+  text-decoration: none;
+}
+
+.tagcloud a:hover,
+.wp-block-tag-cloud a:hover {
+  background: var(--rr-mustard);
+  color: var(--rr-ink);
+}
+
+/* Standalone Sidebar Friend Links / Blogroll Block */
+.rr-blogroll-widget .rr-widget-title {
+  background-color: var(--rr-peacock) !important;
+  color: var(--rr-paper) !important;
+}
+
+.rr-blogroll-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rr-blogroll-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(24, 24, 22, 0.16);
+}
+
+.rr-blogroll-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.rr-blogroll-list a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rr-blogroll-list a:hover {
+  background: rgba(223, 165, 40, 0.42);
+}
+
+.rr-blogroll-list .rr-tab-external > a::after {
+  content: "↗";
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  color: var(--rr-ink-soft);
+}
+
+.rr-ext-arrow {
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  color: var(--rr-ink-soft);
+  flex-shrink: 0;
+}
+
+.rr-blogroll-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  line-height: 1.42;
+  color: var(--rr-ink-soft);
+}
+
+.rr-blogroll-admin-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--rr-ink-soft);
+}
+
+/* Sidebar Brief Archive "View Full Archive" Link */
+.rr-widget-more-link {
+  margin: 9px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid rgba(24, 24, 22, 0.25);
+  font-family: var(--rr-font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rr-widget-more-link a {
+  text-decoration: none;
+  color: var(--rr-vermilion);
+}
+
+/* Sidebar License / Custom HTML Block (CC BY-NC-SA 4.0 Ready) */
+.rr-license-widget .rr-widget-title {
+  background-color: var(--rr-olive) !important;
+  color: var(--rr-paper) !important;
+}
+
+.rr-cc-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rr-cc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  align-self: flex-start;
+  padding: 4px 7px;
+  background: var(--rr-paper);
+  border: var(--rr-border);
+  box-shadow: 2px 2px 0 var(--rr-mustard);
+  font-family: var(--rr-font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rr-cc-badge:hover {
+  background: var(--rr-linen);
+}
+
+.rr-cc-pill {
+  display: inline-block;
+  padding: 1px 4px;
+  background: var(--rr-ink);
+  color: var(--rr-paper);
+  font-size: 0.65rem;
+  line-height: 1.25;
+}
+
+.rr-cc-pill--by { background: var(--rr-peacock); color: var(--rr-paper); border: 1px solid var(--rr-ink); }
+.rr-cc-pill--nc { background: var(--rr-mustard); color: var(--rr-ink);   border: 1px solid var(--rr-ink); }
+.rr-cc-pill--sa { background: var(--rr-persimmon); color: var(--rr-ink); border: 1px solid var(--rr-ink); }
+
+.rr-cc-ver {
+  margin-left: 2px;
+  color: var(--rr-ink);
+}
+
+.rr-cc-text {
+  margin: 0;
+  font-size: 0.77rem;
+  line-height: 1.52;
+  color: var(--rr-ink-soft);
+}
+
+/* Sidebar Account / Meta (Login / Logout) Block — Braun Brushed Aluminum Header */
+.rr-meta-widget .rr-widget-title {
+  background-color: var(--rr-aluminum) !important;
+  background-image: var(--rr-brushed-metal) !important;
+  color: var(--rr-ink) !important;
+}
+
+.rr-meta-user {
+  margin: 0 0 8px;
+  padding: 4px 8px;
+  background: var(--rr-linen);
+  border: var(--rr-border-thin);
+  border-left: 3px solid var(--rr-olive);
+  font-family: var(--rr-font-mono);
+  font-size: 0.73rem;
+}
+
+.rr-meta-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================================================
+   6B. Full Archive Page (Swiss Exhibition Catalogue Index)
+   ========================================================================== */
+.rr-archive-intro {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  color: var(--rr-ink-soft);
+}
+
+.rr-archive-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.rr-stat-pill {
+  padding: 8px 8px;
+  border: var(--rr-border);
+  text-align: center;
+  font-family: var(--rr-font-mono);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.rr-stat-pill strong {
+  display: block;
+  font-family: var(--rr-font-display);
+  font-size: 1.2rem;
+  margin-bottom: 3px;
+}
+
+.rr-stat-pill span {
+  font-size: 0.67rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rr-stat-pill--lime     { background: var(--rr-peacock);   color: var(--rr-paper); }
+.rr-stat-pill--pink     { background: var(--rr-persimmon); color: var(--rr-ink); }
+.rr-stat-pill--apricot  { background: var(--rr-mustard);   color: var(--rr-ink); }
+.rr-stat-pill--lavender { background: var(--rr-olive);     color: var(--rr-paper); }
+
+.rr-year-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  padding: 8px 10px;
+  background: var(--rr-linen);
+  border: var(--rr-border-thin);
+}
+
+.rr-year-jump-label {
+  font-family: var(--rr-font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.rr-year-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--rr-card);
+  border: var(--rr-border-thin);
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.rr-year-pill:hover {
+  background: var(--rr-ink);
+  color: var(--rr-paper);
+}
+
+.rr-archive-section {
+  margin-top: 20px;
+}
+
+.rr-archive-section-title {
+  margin: 0 0 10px;
+  padding-bottom: 5px;
+  border-bottom: var(--rr-rule-heavy);
+  font-size: 0.96rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rr-archive-chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rr-archive-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  background: var(--rr-paper);
+  border: var(--rr-border-thin);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rr-archive-chip:hover {
+  background: var(--rr-mustard);
+  color: var(--rr-ink);
+}
+
+.rr-archive-chip-count {
+  padding: 0 5px;
+  background: var(--rr-ink);
+  color: var(--rr-paper);
+  font-family: var(--rr-font-mono);
+  font-size: 0.68rem;
+}
+
+.rr-archive-year-group {
+  margin-bottom: 20px;
+}
+
+.rr-archive-year-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 6px;
+  padding: 5px 11px;
+  background: var(--rr-linen);
+  border: var(--rr-border);
+  border-left: 5px solid var(--rr-peacock);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.rr-archive-year-count {
+  font-family: var(--rr-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--rr-ink-soft);
+}
+
+.rr-archive-post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rr-archive-post-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 4px;
+  border-bottom: 1px solid rgba(24, 24, 22, 0.16);
+  font-size: 0.89rem;
+}
+
+.rr-archive-post-row:last-child {
+  border-bottom: 0;
+}
+
+.rr-archive-post-date {
+  flex-shrink: 0;
+  width: 56px;
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--rr-ink-soft);
+}
+
+.rr-archive-post-link {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rr-archive-post-link:hover {
+  background: rgba(223, 165, 40, 0.42);
+}
+
+.rr-archive-post-meta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--rr-font-mono);
+  font-size: 0.7rem;
+}
+
+.rr-archive-post-cat {
+  padding: 1px 6px;
+  background: var(--rr-peacock-lt);
+  border: 1px solid var(--rr-ink);
+  text-decoration: none;
+}
+
+.rr-archive-post-comments {
+  color: var(--rr-ink-soft);
+}
+
+/* ==========================================================================
+   7. Rounders-Style Comments System (Threaded, Author Highlight, Pingbacks)
+   ========================================================================== */
+.rr-comments-area {
+  margin-top: 24px;
+  background: var(--rr-card);
+  border: var(--rr-border);
+  box-shadow: 3px 3px 0 rgba(24, 24, 22, 0.14);
+}
+
+.rr-comments-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 15px;
+  background: var(--rr-ink);
+  color: var(--rr-paper);
+  border-bottom: var(--rr-border);
+}
+
+.rr-comments-title {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--rr-paper);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rr-comments-count-pill {
+  padding: 2px 8px;
+  background: var(--rr-mustard);
+  color: var(--rr-ink);
+  border: 1px solid var(--rr-paper);
+  font-family: var(--rr-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.rr-comments-inner {
+  padding: 18px;
+}
+
+.rr-comment-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rr-comment-list .children {
+  list-style: none;
+  margin: 10px 0 0 22px;
+  padding: 0 0 0 12px;
+  border-left: 2px solid var(--rr-peacock);
+}
+
+.rr-comment-item {
+  margin-bottom: 14px;
+}
+
+.rr-comment-card {
+  border: var(--rr-border);
+  background: var(--rr-card);
+}
+
+/* Post Author Highlight (Mid-Century Persimmon + Vermilion Accent) */
+.bypostauthor > .rr-comment-card {
+  background: #FCF8EE;
+}
+
+.bypostauthor > .rr-comment-card .rr-comment-meta-bar {
+  background: var(--rr-persimmon);
+  color: var(--rr-ink);
+}
+
+.rr-comment-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 11px;
+  background: var(--rr-linen);
+  border-bottom: var(--rr-border-thin);
+  font-size: 0.8rem;
+}
+
+.rr-comment-author-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rr-comment-avatar {
+  width: 28px;
+  height: 28px;
+  border: var(--rr-border-thin);
+  border-radius: 0;
+  background: var(--rr-paper);
+  flex-shrink: 0;
+}
+
+.rr-comment-author-name {
+  font-weight: 700;
+}
+
+.rr-author-badge {
+  padding: 1px 6px;
+  background: var(--rr-ink);
+  color: var(--rr-paper);
+  font-family: var(--rr-font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rr-comment-time {
+  font-family: var(--rr-font-mono);
+  font-size: 0.71rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--rr-ink-soft);
+  text-decoration: none;
+}
+
+.bypostauthor > .rr-comment-card .rr-comment-time {
+  color: var(--rr-ink);
+}
+
+.rr-comment-body {
+  padding: 12px 13px;
+  font-size: 0.92rem;
+}
+
+.rr-comment-body p:last-child {
+  margin-bottom: 0;
+}
+
+.rr-comment-awaiting {
+  margin: 0 0 8px;
+  padding: 5px 9px;
+  background: var(--rr-mustard);
+  border: var(--rr-border-thin);
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+}
+
+.rr-comment-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 6px 11px;
+  border-top: 1px solid rgba(24, 24, 22, 0.16);
+  background: var(--rr-paper);
+}
+
+.comment-reply-link,
+.rr-comment-edit-link {
+  display: inline-block;
+  padding: 2px 9px;
+  background: var(--rr-card);
+  color: var(--rr-ink);
+  border: var(--rr-border-thin);
+  font-family: var(--rr-font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.comment-reply-link:hover,
+.rr-comment-edit-link:hover {
+  background: var(--rr-vermilion);
+  color: var(--rr-paper);
+}
+
+/* Pingbacks / Trackbacks Box */
+.rr-pingbacks {
+  margin: 18px 0;
+  padding: 11px 13px;
+  background: var(--rr-paper);
+  border: var(--rr-border-thin);
+}
+
+.rr-pingbacks-title {
+  margin: 0 0 6px;
+  font-family: var(--rr-font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.rr-pingbacks ol {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+}
+
+/* Comment Form */
+.comment-respond {
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--rr-paper);
+  border: var(--rr-border);
+}
+
+.comment-reply-title {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#cancel-comment-reply-link {
+  font-family: var(--rr-font-mono);
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  background: var(--rr-vermilion);
+  color: var(--rr-paper);
+  border: var(--rr-border-thin);
+  text-decoration: none;
+}
+
+.rr-comment-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.comment-form label {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.comment-form input[type="text"],
+.comment-form input[type="email"],
+.comment-form input[type="url"],
+.comment-form textarea {
+  width: 100%;
+  padding: 7px 9px;
+  background: var(--rr-card);
+  border: var(--rr-border);
+  border-radius: 0;
+  font-family: var(--rr-font-body);
+  font-size: 0.9rem;
+  color: var(--rr-ink);
+}
+
+.comment-form input:focus,
+.comment-form textarea:focus {
+  outline: none;
+  background: #FFFFFF;
+  border-color: var(--rr-peacock);
+  box-shadow: 2px 2px 0 var(--rr-peacock);
+}
+
+.comment-form-cookies-consent {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+}
+
+.comment-form-cookies-consent label {
+  display: inline;
+  margin: 0;
+  font-family: var(--rr-font-body);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.form-submit {
+  margin-bottom: 0;
+}
+
+.comment-form .submit {
+  padding: 8px 20px;
+  background: var(--rr-vermilion);
+  border: var(--rr-border);
+  box-shadow: 3px 3px 0 var(--rr-ink);
+  font-family: var(--rr-font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rr-paper);
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.14s ease;
+}
+
+.comment-form .submit:hover {
+  background: var(--rr-peacock);
+  color: var(--rr-paper);
+}
+
+.comment-form .submit:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* Comment Syntax Guide Box (Swiss Technical Specification Card) */
+.rr-comment-guide {
+  margin: 0 0 14px;
+  border: var(--rr-border-thin);
+  background: var(--rr-card);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.rr-comment-guide-head {
+  padding: 5px 10px;
+  background: var(--rr-aluminum);
+  background-image: var(--rr-brushed-metal);
+  border-bottom: var(--rr-border-thin);
+  font-family: var(--rr-font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rr-comment-guide-list {
+  list-style: none;
+  margin: 0;
+  padding: 9px 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.rr-comment-guide-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rr-comment-guide-label {
+  font-family: var(--rr-font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: var(--rr-ink);
+}
+
+.rr-comment-guide-code {
+  display: inline-block;
+  padding: 3px 6px;
+  background: var(--rr-paper);
+  border: 1px solid rgba(24, 24, 22, 0.38);
+  font-family: var(--rr-font-mono);
+  font-size: 0.73rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.rr-comment-guide-note {
+  margin: 0;
+  padding: 6px 10px;
+  border-top: 1px solid rgba(24, 24, 22, 0.18);
+  font-size: 0.74rem;
+  color: var(--rr-ink-soft);
+}
+
+/* MathJax Narrow-Column Responsive Safety */
+mjx-container {
+  max-width: 100%;
+}
+
+mjx-container[display="true"] {
+  display: block !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px;
+  margin: 0.9em 0 !important;
+}
+
+/* ==========================================================================
+   8. Braun Brushed Aluminum Status Bar Footer
+   ========================================================================== */
+.rr-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 14px;
+  background-color: var(--rr-aluminum);
+  background-image: var(--rr-brushed-metal);
+  border-top: var(--rr-rule-heavy);
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.rr-statusbar-left,
+.rr-statusbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rr-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--rr-olive);
+  border: 1px solid var(--rr-ink);
+  display: inline-block;
+}
+
+/* ==========================================================================
+   9. Dieter Rams Braun Hardware Back2Top Switch (with Vermilion Scroll Meter)
+   ========================================================================== */
+.rr-back2top {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 90;
+  width: 48px;
+  padding: 0;
+  background-color: var(--rr-aluminum);
+  background-image: var(--rr-brushed-metal);
+  border: var(--rr-border);
+  box-shadow: 3px 3px 0 var(--rr-ink);
+  color: var(--rr-ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.rr-back2top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.rr-back2top:hover {
+  background-color: var(--rr-ink);
+  background-image: none;
+  color: var(--rr-paper);
+}
+
+.rr-back2top:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--rr-ink);
+}
+
+/* Braun recessed meter channel at top of keycap */
+.rr-back2top-bar {
+  height: 8px;
+  background: var(--rr-ink);
+  border-bottom: var(--rr-border-thin);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Live Swiss Vermilion progress fill */
+.rr-back2top-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: var(--rr-vermilion);
+  transition: width 0.08s linear;
+}
+
+.rr-back2top-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0 5px;
+  line-height: 1;
+}
+
+.rr-back2top-label {
+  margin-top: 2px;
+  font-family: var(--rr-font-mono);
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* ==========================================================================
+   10. 404 Error Panel & WordPress Alignment Helpers
+   ========================================================================== */
+.rr-404-box {
+  padding: 32px 22px;
+  text-align: center;
+  background: var(--rr-card);
+  border: var(--rr-border);
+}
+
+.rr-404-code {
+  margin: 0 0 8px;
+  font-family: var(--rr-font-display);
+  font-weight: 800;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--rr-vermilion);
+  letter-spacing: -0.04em;
+}
+
+.aligncenter { margin: 1em auto; display: block; }
+.alignleft   { float: left; margin: 0.4em 1.2em 0.8em 0; }
+.alignright  { float: right; margin: 0.4em 0 0.8em 1.2em; }
+
+.wp-caption {
+  max-width: 100%;
+  border: var(--rr-border-thin);
+  background: var(--rr-linen);
+  padding: 7px;
+  margin-bottom: 1em;
+}
+
+.wp-caption-text {
+  margin: 6px 0 0;
+  font-family: var(--rr-font-mono);
+  font-size: 0.73rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   10B. Post Content Image Frames (1960s Monograph Plate + Offset Overprint)
+   ========================================================================== */
+.rr-entry-content :where(img:not(.emoji):not(.wp-smiley)) {
+  margin: 1.35em auto;
+  padding: 7px;
+  background: var(--rr-linen);
+  border: var(--rr-border-thin);
+  box-shadow: var(--rr-overprint-md);
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.rr-entry-content figure.wp-block-image,
+.rr-entry-content .wp-block-image > figure,
+.rr-entry-content .wp-caption {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.35em auto;
+  padding: 7px;
+  background: var(--rr-linen);
+  border: var(--rr-border-thin);
+  box-shadow: var(--rr-overprint-md);
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+/* Prevent outer wrapper div.wp-block-image from drawing a second frame */
+.rr-entry-content div.wp-block-image {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.rr-entry-content figure.wp-block-image img,
+.rr-entry-content .wp-block-image > figure img,
+.rr-entry-content .wp-caption img {
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  border: var(--rr-border-thin);
+  box-shadow: none;
+}
+
+.rr-entry-content figure.wp-block-image.alignleft,
+.rr-entry-content .wp-block-image > figure.alignleft,
+.rr-entry-content .wp-caption.alignleft {
+  margin: 0.4em 1.2em 0.9em 0;
+}
+
+.rr-entry-content figure.wp-block-image.alignright,
+.rr-entry-content .wp-block-image > figure.alignright,
+.rr-entry-content .wp-caption.alignright {
+  margin: 0.4em 0 0.9em 1.2em;
+}
+
+.rr-entry-content figure.wp-block-image figcaption,
+.rr-entry-content .wp-block-image > figure figcaption,
+.rr-entry-content .wp-caption .wp-caption-text {
+  margin: 7px 0 0;
+  padding-top: 6px;
+  border-top: 1px solid rgba(24, 24, 22, 0.22);
+  font-family: var(--rr-font-mono);
+  font-size: 0.73rem;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--rr-ink-soft);
+}
+
+.rr-entry-content .wp-block-gallery figure.wp-block-image {
+  width: auto;
+  margin: 0;
+  padding: 5px;
+  box-shadow: var(--rr-overprint-sm);
+}
+
+.rr-entry-content a:has(> img):hover {
+  background: transparent;
+}
+
+.rr-entry-content :where(a:hover > img:not(.emoji):not(.wp-smiley)),
+.rr-entry-content figure.wp-block-image:has(a:hover),
+.rr-entry-content .wp-block-image > figure:has(a:hover),
+.rr-entry-content .wp-caption:has(a:hover) {
+  background: var(--rr-peacock-lt);
+  border-color: var(--rr-peacock);
+}
+
+.rr-entry-content img.emoji,
+.rr-entry-content img.wp-smiley {
+  display: inline;
+  margin: 0 0.1em;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* ==========================================================================
+   11. Lightweight Responsive Breakpoints (Zero Framework)
+   ========================================================================== */
+@media (max-width: 760px) {
+  body {
+    padding: 8px 6px 24px;
+  }
+
+  .rr-browser-window {
+    box-shadow: 3px 3px 0 rgba(24, 24, 22, 0.88);
+  }
+
+  .rr-workspace {
+    grid-template-columns: 1fr;
+    padding: 16px 14px 22px;
+  }
+
+  .rr-masthead {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 14px 16px;
+  }
+
+  .rr-nav-toggle {
+    display: inline-block;
+  }
+
+  .rr-tabs-menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 8px;
+  }
+
+  .rr-tabs-menu.is-open {
+    display: flex;
+  }
+
+  .rr-tabs-menu > li > a {
+    border-bottom: var(--rr-border);
+    top: 0;
+  }
+
+  .rr-tabs-menu .sub-menu {
+    position: static;
+    box-shadow: none;
+    margin-top: 3px;
+    padding-left: 10px;
+  }
+
+  .rr-tabs-menu > li.current-menu-item > a,
+  .rr-tabs-menu > li.current_page_item > a {
+    box-shadow: inset 3px 0 0 var(--rr-vermilion);
+  }
+
+  .rr-archive-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rr-archive-post-row {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+
+  .rr-comment-guide-list {
+    grid-template-columns: 1fr;
+  }
+
+  .rr-comment-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rr-comment-list .children {
+    margin-left: 10px;
+    padding-left: 8px;
+  }
+
+  .rr-post-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .rr-back2top {
+    right: 12px;
+    bottom: 14px;
+    width: 42px;
+  }
+}
+
+/* ==========================================================================
+   12. 1960s Braun Studio Console Prism.js Theme (Scoped Override)
+   ========================================================================== */
+.rr-browser-window .rr-code-window {
+  border: 1.5px solid var(--rr-ink);
+  background: var(--rr-dark-screen);
+  box-shadow: var(--rr-overprint-sm);
+}
+
+.rr-browser-window .rr-code-header {
+  background-color: var(--rr-aluminum);
+  background-image: var(--rr-brushed-metal);
+  border-bottom: 1.5px solid var(--rr-ink);
+  color: var(--rr-ink);
+  letter-spacing: 0.06em;
+}
+
+.rr-browser-window .rr-code-dots span {
+  border-color: var(--rr-ink);
+}
+
+.rr-browser-window .rr-code-dots span:nth-child(1) { background: var(--rr-vermilion); }
+.rr-browser-window .rr-code-dots span:nth-child(2) { background: var(--rr-mustard); }
+.rr-browser-window .rr-code-dots span:nth-child(3) { background: var(--rr-olive); }
+
+.rr-browser-window .rr-code-copy {
+  background: var(--rr-card);
+  border-color: var(--rr-ink);
+  color: var(--rr-ink);
+  letter-spacing: 0.05em;
+}
+
+.rr-browser-window .rr-code-copy:hover {
+  background: var(--rr-mustard);
+  color: var(--rr-ink);
+}
+
+.rr-browser-window .rr-code-copy.is-copied {
+  background: var(--rr-olive);
+  color: var(--rr-paper);
+}
+
+.rr-browser-window code[class*="language-"],
+.rr-browser-window pre[class*="language-"],
+.rr-browser-window .rr-code-window pre {
+  color: #F4F0E6;
+  background: #1E1E1B;
+  font-family: var(--rr-font-mono);
+}
+
+.rr-browser-window pre[class*="language-"]::selection,
+.rr-browser-window pre[class*="language-"] ::selection,
+.rr-browser-window code[class*="language-"]::selection,
+.rr-browser-window code[class*="language-"] ::selection {
+  background: rgba(23, 107, 122, 0.45);
+  color: #FAF7F0;
+}
+
+.rr-browser-window .token.comment,
+.rr-browser-window .token.prolog,
+.rr-browser-window .token.doctype,
+.rr-browser-window .token.cdata {
+  color: #9E998B;
+  font-style: italic;
+}
+
+.rr-browser-window .token.punctuation {
+  color: #D5CFC2;
+}
+
+.rr-browser-window .token.property,
+.rr-browser-window .token.tag,
+.rr-browser-window .token.constant,
+.rr-browser-window .token.symbol,
+.rr-browser-window .token.deleted,
+.rr-browser-window .token.atrule,
+.rr-browser-window .token.attr-value,
+.rr-browser-window .token.keyword {
+  color: #F26B52; /* Warm Mid-Century Vermilion Coral */
+}
+
+.rr-browser-window .token.boolean,
+.rr-browser-window .token.number,
+.rr-browser-window .token.function,
+.rr-browser-window .token.class-name {
+  color: #ECC052; /* Warm Mustard Gold */
+}
+
+.rr-browser-window .token.selector,
+.rr-browser-window .token.attr-name,
+.rr-browser-window .token.string,
+.rr-browser-window .token.char,
+.rr-browser-window .token.builtin,
+.rr-browser-window .token.inserted {
+  color: #A8C66C; /* Mid-Century Avocado Olive */
+}
+
+.rr-browser-window .token.operator,
+.rr-browser-window .token.entity,
+.rr-browser-window .token.url {
+  color: #E89056; /* Warm Persimmon */
+}
+
+.rr-browser-window .token.regex,
+.rr-browser-window .token.important,
+.rr-browser-window .token.variable {
+  color: #5EC0D1; /* Blue Note Peacock Teal */
+}
+
+.rr-browser-window .rr-code-window pre::-webkit-scrollbar-track {
+  background: #151512;
+}
+
+.rr-browser-window .rr-code-window pre::-webkit-scrollbar-thumb {
+  background: #5A6D30;
+  border: 1px solid #181816;
+}
