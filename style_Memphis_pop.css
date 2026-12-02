@@ -1,0 +1,2208 @@
+/*
+Theme Name: Retro Rounders
+Theme URI: https://example.com/retro-rounders
+Author: Custom Retro Design
+Author URI: https://example.com
+Description: A lightweight, zero-Bootstrap, two-column narrow WordPress theme blending classic Rounders blog functionality (rich threaded comments, profile & multi-module sidebar) with a retro pastel browser UI aesthetic and matching Prism.js syntax highlighting.
+Version: 1.4.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: retro-rounders
+Tags: two-columns, right-sidebar, custom-menu, threaded-comments, blog, retro, lightweight
+*/
+
+/* ==========================================================================
+   1. Design Tokens (80s Glossy Pop / Memphis Palette & Narrow Proportions)
+   ========================================================================== */
+:root {
+  /* Clean Bright Surfaces */
+  --rr-cream:       #FFF0F4; /* Window main canvas: crisp blush pink */
+  --rr-cream-light: #FFFFFF; /* Elevated post & widget cards: pure white */
+
+  /* 80s High-Saturation Glossy Pop Accents (zero muddy grey) */
+  --rr-coral:       #FF4163; /* Signature 80s coral red (site title, sticky, badges) */
+  --rr-orange:      #FF8669; /* Bright coral tangerine (browser toolbar) */
+  --rr-apricot:     #FFD064; /* Sunny yellow (desktop backdrop, date ribbons, frames) */
+  --rr-pink:        #FF90AE; /* Candy bubblegum pink (author comments, blogroll, tags) */
+  --rr-lime:        #38D9FF; /* Electric cyan (titlebar, primary buttons, progress bar) */
+  --rr-lavender:    #E29BFF; /* Memphis bright lilac (widget headers, comments, code bar) */
+  --rr-lavender-lt: #F4D1FF; /* Crisp light lilac */
+
+  /* Sharp Deep Plum-Black Ink & Midnight Viewport */
+  --rr-ink:         #1A0A22; /* Crisp borders, display titles, main ink */
+  --rr-ink-soft:    #5A4266; /* Secondary text, timestamps */
+  --rr-dark-screen: #1D1029; /* Dark media & Prism code block viewport */
+
+  /* Layout: Traditional narrow blog container (Rounders spirit) */
+  --rr-max-width:     880px;
+  --rr-sidebar-width: 244px;
+  --rr-gap:           18px;
+  --rr-border:        1.5px solid var(--rr-ink);
+  --rr-border-thin:   1px solid var(--rr-ink);
+  --rr-shadow:        2px 2px 0 var(--rr-ink);
+  --rr-radius:        3px;
+
+  /* Typography */
+  --rr-font-display: "Archivo Black", "Space Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --rr-font-body:    "Space Grotesk", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --rr-font-mono:    "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* ==========================================================================
+   2. Lightweight Reset & Base
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 15px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  padding: 20px 14px 36px;
+  background-color: #FFD064;
+  /* Bright 80s pop white dot backdrop */
+  background-image: radial-gradient(rgba(255, 255, 255, 0.58) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  color: var(--rr-ink);
+  font-family: var(--rr-font-body);
+  line-height: 1.72;
+  word-wrap: break-word;
+}
+
+a {
+  color: var(--rr-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+a:hover,
+a:focus-visible {
+  background-color: var(--rr-lime);
+  outline: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--rr-font-display);
+  color: var(--rr-ink);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin-top: 1.35em;
+  margin-bottom: 0.55em;
+}
+
+p {
+  margin: 0 0 1.05em;
+}
+
+hr {
+  border: 0;
+  border-top: var(--rr-border);
+  margin: 1.5em 0;
+}
+
+blockquote {
+  margin: 1.2em 0;
+  padding: 12px 16px;
+  background: var(--rr-apricot);
+  border: var(--rr-border);
+  border-left-width: 5px;
+  font-size: 0.96em;
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2em 0;
+  font-size: 0.92em;
+  background: var(--rr-cream-light);
+}
+
+th, td {
+  border: var(--rr-border-thin);
+  padding: 7px 10px;
+  text-align: left;
+}
+
+th {
+  background: var(--rr-lavender);
+  font-weight: 700;
+}
+
+.screen-reader-text {
+  border: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  word-wrap: normal !important;
+}
+
+/* ==========================================================================
+   3. Retro Browser Window Outer Shell
+   ========================================================================== */
+.rr-browser-window {
+  max-width: var(--rr-max-width);
+  margin: 0 auto;
+  background-color: var(--rr-cream);
+  /* Subtle 80s Memphis geometric pop wallpaper (circles, triangles, squares) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%23FF90AE' fill-opacity='0.14'%3E%3Ccircle cx='20' cy='22' r='11'/%3E%3Cpolygon points='72,10 86,34 58,34'/%3E%3Crect x='54' y='58' width='20' height='20' transform='rotate(18 64 68)'/%3E%3Cpolygon points='18,62 32,84 6,84'/%3E%3Ccircle cx='84' cy='78' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+  border: 2px solid var(--rr-ink);
+  box-shadow: 6px 6px 0 var(--rr-ink);
+}
+
+/* Top Title Bar (Electric Cyan) */
+.rr-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background-color: var(--rr-lime);
+  color: var(--rr-ink);
+  border-bottom: var(--rr-border);
+  font-size: 0.85rem;
+  font-weight: 700;
+  user-select: none;
+}
+
+.rr-titlebar-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rr-window-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.rr-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: var(--rr-border-thin);
+  display: inline-block;
+}
+
+.rr-dot--pink    { background: var(--rr-coral); }
+.rr-dot--apricot { background: var(--rr-apricot); }
+.rr-dot--lime    { background: var(--rr-lavender); }
+
+/* Toolbar + Folder Tabs Bar (Coral Tangerine) */
+.rr-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px 0;
+  background-color: var(--rr-orange);
+  border-bottom: var(--rr-border);
+  flex-wrap: wrap;
+}
+
+.rr-toolbar-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  flex-shrink: 0;
+}
+
+.rr-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--rr-ink);
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.rr-icon-btn:hover {
+  background: var(--rr-cream);
+  border-color: var(--rr-ink);
+}
+
+/* Folder-style Navigation Tabs */
+.rr-nav-wrap {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+}
+
+.rr-nav-toggle {
+  display: none;
+  margin-bottom: 6px;
+  padding: 3px 10px;
+  font-family: var(--rr-font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--rr-lime);
+  border: var(--rr-border-thin);
+  color: var(--rr-ink);
+  cursor: pointer;
+}
+
+.rr-tabs-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: flex-end;
+}
+
+.rr-tabs-menu > li {
+  position: relative;
+}
+
+.rr-tabs-menu > li > a {
+  display: block;
+  padding: 6px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  background-color: var(--rr-cream-light);
+  color: var(--rr-ink);
+  border: var(--rr-border);
+  border-bottom: 0;
+  border-top-left-radius: 7px;
+  border-top-right-radius: 7px;
+  position: relative;
+  top: 1.5px;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+/* Inactive folder tabs use distinct pastel hues so active cream tab stands out */
+.rr-tabs-menu > li:nth-child(3n+1) > a { background-color: var(--rr-lime); }
+.rr-tabs-menu > li:nth-child(3n+2) > a { background-color: var(--rr-pink); }
+.rr-tabs-menu > li:nth-child(3n+3) > a { background-color: var(--rr-lavender-lt); }
+
+/* Active / Current Tab merges seamlessly with the #FFF0F4 blush canvas */
+.rr-tabs-menu > li.current-menu-item > a,
+.rr-tabs-menu > li.current_page_item > a,
+.rr-tabs-menu > li.rr-tab-current > a {
+  background-color: var(--rr-cream);
+  box-shadow: 0 2px 0 var(--rr-cream);
+}
+
+.rr-tabs-menu > li.rr-tab-current > a {
+  max-width: 210px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* External link tabs in top bar show subtle ↗ indicator (opens in _blank) */
+.rr-tabs-menu > li.rr-tab-external > a::after {
+  content: " ↗";
+  font-family: var(--rr-font-mono);
+  font-size: 0.72em;
+  opacity: 0.78;
+}
+
+/* Pure color-change hover — zero padding/height shift */
+.rr-tabs-menu > li > a:hover,
+.rr-tabs-menu > li > a:focus-visible {
+  background-color: var(--rr-apricot);
+  color: var(--rr-ink);
+}
+
+.rr-tabs-menu > li.current-menu-item > a:hover,
+.rr-tabs-menu > li.current_page_item > a:hover {
+  background-color: var(--rr-cream);
+}
+
+/* Submenu dropdowns (classic clean retro) */
+.rr-tabs-menu .sub-menu {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  min-width: 165px;
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  background: var(--rr-cream);
+  border: var(--rr-border);
+  box-shadow: var(--rr-shadow);
+  z-index: 40;
+}
+
+.rr-tabs-menu li:hover > .sub-menu,
+.rr-tabs-menu li:focus-within > .sub-menu {
+  display: block;
+}
+
+.rr-tabs-menu .sub-menu a {
+  display: block;
+  padding: 5px 12px;
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+
+.rr-tabs-menu .sub-menu a:hover {
+  background: var(--rr-apricot);
+}
+
+.rr-toolbar-arrows {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 6px;
+  flex-shrink: 0;
+}
+
+/* Site Masthead Banner (like LAN.CINEMA/MOVIES & RESEARCHER) */
+.rr-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px 14px;
+  border-bottom: var(--rr-border);
+  background: transparent;
+}
+
+.rr-brand {
+  min-width: 0;
+}
+
+.rr-site-title {
+  margin: 0;
+  font-family: var(--rr-font-display);
+  font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+.rr-site-title a {
+  color: var(--rr-coral);
+  text-shadow: 2px 2px 0 var(--rr-ink);
+  text-decoration: none;
+  display: inline-block;
+  padding: 2px 0;
+}
+
+.rr-site-title a:hover {
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-color: var(--rr-lime);
+  text-decoration-thickness: 4px;
+}
+
+.rr-site-tagline {
+  margin: 5px 0 0;
+  font-family: var(--rr-font-mono);
+  font-size: 0.78rem;
+  color: var(--rr-ink-soft);
+}
+
+.rr-masthead-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: var(--rr-coral);
+  color: #FFFFFF;
+  border: var(--rr-border);
+  box-shadow: 2px 2px 0 var(--rr-ink);
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   4. Two-Column Layout (CSS Grid, Zero Bootstrap)
+   ========================================================================== */
+.rr-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--rr-sidebar-width);
+  gap: var(--rr-gap);
+  padding: 18px 20px 26px;
+  align-items: start;
+}
+
+.rr-main {
+  min-width: 0;
+}
+
+.rr-sidebar {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   5. Posts & Rounders-Inspired Article Cards
+   ========================================================================== */
+.rr-archive-banner {
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: var(--rr-lime);
+  border: var(--rr-border);
+}
+
+.rr-archive-banner h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+}
+
+.rr-archive-desc {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+}
+
+.rr-post {
+  margin-bottom: 22px;
+  background: var(--rr-cream-light);
+  border: var(--rr-border);
+  box-shadow: 3px 3px 0 var(--rr-ink);
+}
+
+.rr-post:last-of-type {
+  margin-bottom: 18px;
+}
+
+/* Classic Rounders Date Ribbon across top of post */
+.rr-post-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 12px;
+  background: var(--rr-apricot);
+  border-bottom: var(--rr-border);
+  font-family: var(--rr-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.rr-post.sticky .rr-post-topbar {
+  background: var(--rr-coral);
+  color: #FFFFFF;
+}
+
+.rr-post.sticky .rr-post-topbar a {
+  color: #FFFFFF;
+}
+
+.rr-post-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rr-sticky-tag {
+  padding: 1px 6px;
+  background: var(--rr-ink);
+  color: var(--rr-cream);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.rr-post-body {
+  padding: 16px 18px 14px;
+}
+
+.rr-post-title {
+  margin: 0 0 8px;
+  font-size: 1.38rem;
+  line-height: 1.28;
+}
+
+.rr-post-title a {
+  text-decoration: none;
+}
+
+.rr-post-title a:hover {
+  background: var(--rr-apricot);
+}
+
+.rr-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--rr-ink);
+  font-family: var(--rr-font-mono);
+  font-size: 0.76rem;
+  color: var(--rr-ink-soft);
+}
+
+.rr-post-meta a {
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.rr-post-meta a:hover {
+  background: var(--rr-lime);
+}
+
+.rr-post-thumb {
+  margin: 0 0 14px;
+  border: var(--rr-border);
+  background: var(--rr-dark-screen);
+  overflow: hidden;
+}
+
+.rr-post-thumb img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.rr-entry-content {
+  font-size: 0.98rem;
+}
+
+.rr-entry-content h2 {
+  font-size: 1.2rem;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--rr-ink);
+}
+
+.rr-entry-content h3 {
+  font-size: 1.05rem;
+}
+
+.rr-entry-content ul,
+.rr-entry-content ol {
+  padding-left: 1.4em;
+  margin: 0 0 1.05em;
+}
+
+.rr-entry-content li {
+  margin-bottom: 0.35em;
+}
+
+/* Inline code */
+.rr-entry-content :not(pre) > code,
+.rr-comment-text :not(pre) > code {
+  font-family: var(--rr-font-mono);
+  font-size: 0.86em;
+  padding: 1px 5px;
+  background: var(--rr-apricot);
+  border: 1px solid var(--rr-ink);
+  border-radius: 2px;
+}
+
+/* Post Footer (Rounders-style tags & comment action bar) */
+.rr-post-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--rr-cream);
+  border-top: var(--rr-border);
+  font-size: 0.8rem;
+}
+
+.rr-tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.rr-tags-list a {
+  display: inline-block;
+  padding: 1px 7px;
+  background: var(--rr-lavender-lt);
+  border: var(--rr-border-thin);
+  font-family: var(--rr-font-mono);
+  font-size: 0.72rem;
+  text-decoration: none;
+}
+
+.rr-tags-list a:nth-child(3n+1) { background: var(--rr-pink); }
+.rr-tags-list a:nth-child(3n+2) { background: var(--rr-lime); }
+.rr-tags-list a:nth-child(3n+3) { background: var(--rr-apricot); }
+
+.rr-tags-list a:hover {
+  background: var(--rr-ink);
+  color: var(--rr-cream);
+}
+
+.rr-read-more {
+  display: inline-block;
+  padding: 3px 10px;
+  background: var(--rr-lime);
+  border: var(--rr-border-thin);
+  font-family: var(--rr-font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rr-read-more:hover {
+  background: var(--rr-coral);
+  color: #FFFFFF;
+}
+
+/* Post Pagination & Single Prev/Next */
+.rr-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.rr-pagination .page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 9px;
+  background: var(--rr-cream-light);
+  border: var(--rr-border);
+  font-family: var(--rr-font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rr-pagination .page-numbers.current {
+  background: var(--rr-ink);
+  color: var(--rr-cream);
+}
+
+.rr-pagination .page-numbers:hover:not(.current):not(.dots) {
+  background: var(--rr-lime);
+}
+
+.rr-post-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.rr-post-nav a {
+  display: block;
+  padding: 10px 12px;
+  background: var(--rr-cream-light);
+  border: var(--rr-border);
+  text-decoration: none;
+  font-size: 0.84rem;
+}
+
+.rr-post-nav a:hover {
+  background: var(--rr-apricot);
+}
+
+.rr-post-nav-label {
+  display: block;
+  font-family: var(--rr-font-mono);
+  font-size: 0.7rem;
+  color: var(--rr-ink-soft);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.rr-post-nav-next {
+  text-align: right;
+}
+
+/* ==========================================================================
+   6. Rounders-Style Sidebar & Retro Widgets
+   ========================================================================== */
+.rr-widget {
+  padding: 11px 12px;
+  background: var(--rr-cream-light);
+  border: var(--rr-border);
+  box-shadow: 3px 3px 0 var(--rr-ink);
+  font-size: 0.86rem;
+  overflow: hidden;
+}
+
+/* Reset Gutenberg Block Widget wrappers so titlebars bleed flush to all card borders */
+.rr-widget .wp-block-group,
+.rr-widget .wp-block-group__inner-container,
+.rr-widget .wp-block-search {
+  margin: 0;
+  padding: 0;
+}
+
+.rr-widget .wp-block-group__inner-container > * + *,
+.rr-widget .wp-block-group > * + * {
+  margin-block-start: 0;
+}
+
+/* Unified Retro Titlebar for Classic Widgets AND Gutenberg Block Widgets (Search, Recent Posts, Recent Comments, etc.) */
+.rr-widget .rr-widget-title,
+.rr-widget .wp-block-search__label,
+.rr-widget > :is(h2, h3, h4):first-child,
+.rr-widget .wp-block-group > :is(h2, h3, h4):first-child,
+.rr-widget .wp-block-group__inner-container > :is(h2, h3, h4):first-child,
+.rr-widget :is(h2, h3, h4).wp-block-heading {
+  display: block;
+  width: auto !important;
+  margin: -11px -12px 11px !important;
+  padding: 6px 11px !important;
+  font-family: var(--rr-font-display) !important;
+  font-size: 0.86rem !important;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--rr-ink);
+  border-bottom: var(--rr-border);
+  background-color: var(--rr-apricot);
+}
+
+/* Cycle sidebar widget header colors across BOTH Classic & Block Widgets */
+.rr-sidebar .rr-widget:nth-child(4n+1) :is(.rr-widget-title, .wp-block-search__label, .wp-block-heading),
+.rr-sidebar .rr-widget:nth-child(4n+1) > :is(h2, h3, h4):first-child,
+.rr-sidebar .rr-widget:nth-child(4n+1) .wp-block-group > :is(h2, h3, h4):first-child,
+.rr-sidebar .rr-widget:nth-child(4n+1) .wp-block-group__inner-container > :is(h2, h3, h4):first-child {
+  background-color: var(--rr-lavender);
+}
+
+.rr-sidebar .rr-widget:nth-child(4n+2) :is(.rr-widget-title, .wp-block-search__label, .wp-block-heading),
+.rr-sidebar .rr-widget:nth-child(4n+2) > :is(h2, h3, h4):first-child,
+.rr-sidebar .rr-widget:nth-child(4n+2) .wp-block-group > :is(h2, h3, h4):first-child,
+.rr-sidebar .rr-widget:nth-child(4n+2) .wp-block-group__inner-container > :is(h2, h3, h4):first-child {
+  background-color: var(--rr-lime);
+}
+
+.rr-sidebar .rr-widget:nth-child(4n+3) :is(.rr-widget-title, .wp-block-search__label, .wp-block-heading),
+.rr-sidebar .rr-widget:nth-child(4n+3) > :is(h2, h3, h4):first-child,
+.rr-sidebar .rr-widget:nth-child(4n+3) .wp-block-group > :is(h2, h3, h4):first-child,
+.rr-sidebar .rr-widget:nth-child(4n+3) .wp-block-group__inner-container > :is(h2, h3, h4):first-child {
+  background-color: var(--rr-pink);
+}
+
+.rr-sidebar .rr-widget:nth-child(4n+4) :is(.rr-widget-title, .wp-block-search__label, .wp-block-heading),
+.rr-sidebar .rr-widget:nth-child(4n+4) > :is(h2, h3, h4):first-child,
+.rr-sidebar .rr-widget:nth-child(4n+4) .wp-block-group > :is(h2, h3, h4):first-child,
+.rr-sidebar .rr-widget:nth-child(4n+4) .wp-block-group__inner-container > :is(h2, h3, h4):first-child {
+  background-color: var(--rr-apricot);
+}
+
+.rr-profile-card {
+  background: var(--rr-cream-light);
+}
+
+/* Lists in Classic & Block Widgets (ul + ol for wp-block-latest-comments) */
+.rr-widget ul,
+.rr-widget ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rr-widget li {
+  margin: 0;
+  padding: 5px 0;
+  border-bottom: 1px dashed rgba(26, 10, 34, 0.3);
+  line-height: 1.45;
+}
+
+.rr-widget li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.rr-widget li a {
+  text-decoration: none;
+}
+
+.rr-widget li a:hover {
+  background: var(--rr-apricot);
+}
+
+/* WordPress Core Search Block (matches RESEARCHER search bar 1:1) */
+.rr-widget .wp-block-search__inside-wrapper {
+  display: flex;
+  align-items: stretch;
+  border: var(--rr-border) !important;
+  background: var(--rr-cream-light);
+  padding: 0 !important;
+  gap: 0;
+}
+
+.rr-widget .wp-block-search__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0 !important;
+  background: transparent;
+  padding: 6px 8px;
+  font-family: var(--rr-font-body);
+  font-size: 0.84rem;
+  color: var(--rr-ink);
+  line-height: 1.4;
+}
+
+.rr-widget .wp-block-search__input:focus {
+  outline: none;
+  background: #FFFFFF;
+}
+
+.rr-widget .wp-block-search__button {
+  flex-shrink: 0;
+  margin: 0 !important;
+  padding: 6px 10px !important;
+  border: 0 !important;
+  border-left: var(--rr-border) !important;
+  border-radius: 0 !important;
+  background: var(--rr-lime) !important;
+  color: var(--rr-ink) !important;
+  font-family: var(--rr-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.rr-widget .wp-block-search__button:hover {
+  background: var(--rr-coral) !important;
+  color: #FFFFFF !important;
+}
+
+/* WordPress Core Latest Comments & Latest Posts Blocks */
+.rr-widget ol.wp-block-latest-comments {
+  padding-left: 0 !important;
+  margin: 0 !important;
+}
+
+.rr-widget .wp-block-latest-comments__comment {
+  margin: 0 !important;
+  padding: 6px 0 !important;
+  line-height: 1.45;
+  border-bottom: 1px dashed rgba(26, 10, 34, 0.3);
+}
+
+.rr-widget .wp-block-latest-comments__comment:last-child {
+  border-bottom: 0;
+  padding-bottom: 0 !important;
+}
+
+.rr-widget .wp-block-latest-comments__comment-meta {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  margin-left: 0 !important;
+}
+
+.rr-widget .wp-block-latest-comments__comment-author {
+  font-weight: 700;
+}
+
+.rr-widget .wp-block-latest-comments__comment-date,
+.rr-widget .wp-block-latest-posts__post-date {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--rr-font-mono);
+  font-size: 0.7rem;
+  color: var(--rr-ink-soft);
+}
+
+.rr-widget .wp-block-latest-comments__comment-excerpt p {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--rr-ink-soft);
+}
+
+/* Rounders Signature "About Me" Profile Card */
+.rr-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.rr-profile-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: var(--rr-border);
+  background: var(--rr-apricot);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.rr-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rr-profile-name {
+  font-family: var(--rr-font-display);
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.rr-profile-role {
+  font-family: var(--rr-font-mono);
+  font-size: 0.7rem;
+  color: var(--rr-ink-soft);
+}
+
+.rr-profile-bio {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+/* RESEARCHER-style Search Form (Panel 1) */
+.rr-search-form {
+  display: flex;
+  align-items: stretch;
+  border: var(--rr-border);
+  background: var(--rr-cream-light);
+}
+
+.rr-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 6px 8px;
+  font-family: var(--rr-font-body);
+  font-size: 0.84rem;
+  color: var(--rr-ink);
+}
+
+.rr-search-input:focus {
+  outline: none;
+  background: #FFFFFF;
+}
+
+.rr-search-btn {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border: 0;
+  border-left: var(--rr-border);
+  background: var(--rr-lime);
+  color: var(--rr-ink);
+  font-family: var(--rr-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rr-search-btn:hover {
+  background: var(--rr-coral);
+  color: #FFFFFF;
+}
+
+/* Tag Cloud in Sidebar */
+.tagcloud,
+.wp-block-tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+}
+
+.tagcloud a,
+.wp-block-tag-cloud a {
+  font-size: 0.75rem !important;
+  font-family: var(--rr-font-mono);
+  padding: 2px 7px;
+  border: var(--rr-border-thin);
+  background: var(--rr-cream);
+  text-decoration: none;
+}
+
+.tagcloud a:hover,
+.wp-block-tag-cloud a:hover {
+  background: var(--rr-lime);
+}
+
+/* Standalone Sidebar Friend Links / Blogroll Block */
+.rr-blogroll-widget .rr-widget-title {
+  background: var(--rr-pink) !important;
+}
+
+.rr-blogroll-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rr-blogroll-list li {
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(26, 10, 34, 0.3);
+}
+
+.rr-blogroll-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.rr-blogroll-list a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rr-blogroll-list a:hover {
+  background: var(--rr-lime);
+}
+
+.rr-blogroll-list .rr-tab-external > a::after {
+  content: "↗";
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  color: var(--rr-ink-soft);
+}
+
+.rr-ext-arrow {
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  color: var(--rr-ink-soft);
+  flex-shrink: 0;
+}
+
+.rr-blogroll-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--rr-ink-soft);
+}
+
+.rr-blogroll-admin-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--rr-ink-soft);
+}
+
+/* Sidebar Brief Archive "View Full Archive" Link */
+.rr-widget-more-link {
+  margin: 9px 0 0;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(26, 10, 34, 0.35);
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.rr-widget-more-link a {
+  text-decoration: none;
+}
+
+/* Sidebar License / Custom HTML Block (CC BY-SA 4.0 Default) */
+.rr-license-widget .rr-widget-title {
+  background: var(--rr-apricot) !important;
+}
+
+.rr-cc-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rr-cc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  align-self: flex-start;
+  padding: 3px 6px;
+  background: var(--rr-cream);
+  border: var(--rr-border);
+  box-shadow: 2px 2px 0 var(--rr-ink);
+  font-family: var(--rr-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rr-cc-badge:hover {
+  background: var(--rr-lime);
+}
+
+.rr-cc-pill {
+  display: inline-block;
+  padding: 1px 4px;
+  background: var(--rr-ink);
+  color: var(--rr-cream);
+  font-size: 0.66rem;
+  line-height: 1.2;
+}
+
+.rr-cc-pill--by { background: var(--rr-lavender); color: var(--rr-ink); border: 1px solid var(--rr-ink); }
+.rr-cc-pill--nc { background: var(--rr-apricot); color: var(--rr-ink); border: 1px solid var(--rr-ink); }
+.rr-cc-pill--sa { background: var(--rr-pink); color: var(--rr-ink); border: 1px solid var(--rr-ink); }
+
+.rr-cc-ver {
+  margin-left: 2px;
+  color: var(--rr-ink);
+}
+
+.rr-cc-text {
+  margin: 0;
+  font-size: 0.77rem;
+  line-height: 1.5;
+  color: var(--rr-ink-soft);
+}
+
+/* Sidebar Account / Meta (Login / Logout) Block */
+.rr-meta-widget .rr-widget-title {
+  background: var(--rr-lavender) !important;
+}
+
+.rr-meta-user {
+  margin: 0 0 8px;
+  padding: 4px 7px;
+  background: var(--rr-lime);
+  border: var(--rr-border-thin);
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+}
+
+.rr-meta-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================================================
+   6B. Full Archive Page (All Posts by Year + Categories + Tags)
+   ========================================================================== */
+.rr-archive-intro {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: var(--rr-ink-soft);
+}
+
+.rr-archive-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.rr-stat-pill {
+  padding: 7px 8px;
+  border: var(--rr-border);
+  text-align: center;
+  font-family: var(--rr-font-mono);
+  line-height: 1.2;
+}
+
+.rr-stat-pill strong {
+  display: block;
+  font-family: var(--rr-font-display);
+  font-size: 1.15rem;
+  margin-bottom: 2px;
+}
+
+.rr-stat-pill span {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.rr-stat-pill--lime     { background: var(--rr-lime); }
+.rr-stat-pill--pink     { background: var(--rr-pink); }
+.rr-stat-pill--apricot  { background: var(--rr-apricot); }
+.rr-stat-pill--lavender { background: var(--rr-lavender-lt); }
+
+.rr-year-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  padding: 8px 10px;
+  background: var(--rr-cream);
+  border: var(--rr-border-thin);
+}
+
+.rr-year-jump-label {
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.rr-year-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--rr-cream-light);
+  border: var(--rr-border-thin);
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rr-year-pill:hover {
+  background: var(--rr-lime);
+}
+
+.rr-archive-section {
+  margin-top: 18px;
+}
+
+.rr-archive-section-title {
+  margin: 0 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--rr-ink);
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.rr-archive-chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rr-archive-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  background: var(--rr-cream);
+  border: var(--rr-border-thin);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rr-archive-chip:hover {
+  background: var(--rr-apricot);
+}
+
+.rr-archive-chip-count {
+  padding: 0 5px;
+  background: var(--rr-ink);
+  color: var(--rr-cream);
+  font-family: var(--rr-font-mono);
+  font-size: 0.68rem;
+}
+
+.rr-archive-year-group {
+  margin-bottom: 18px;
+}
+
+.rr-archive-year-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 6px;
+  padding: 4px 10px;
+  background: var(--rr-apricot);
+  border: var(--rr-border);
+  font-size: 0.92rem;
+}
+
+.rr-archive-year-count {
+  font-family: var(--rr-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.rr-archive-post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rr-archive-post-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 4px;
+  border-bottom: 1px dashed rgba(26, 10, 34, 0.3);
+  font-size: 0.88rem;
+}
+
+.rr-archive-post-row:last-child {
+  border-bottom: 0;
+}
+
+.rr-archive-post-date {
+  flex-shrink: 0;
+  width: 54px;
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  color: var(--rr-ink-soft);
+}
+
+.rr-archive-post-link {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rr-archive-post-link:hover {
+  background: var(--rr-lime);
+}
+
+.rr-archive-post-meta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--rr-font-mono);
+  font-size: 0.7rem;
+}
+
+.rr-archive-post-cat {
+  padding: 1px 5px;
+  background: var(--rr-lavender-lt);
+  border: 1px solid var(--rr-ink);
+  text-decoration: none;
+}
+
+.rr-archive-post-comments {
+  color: var(--rr-ink-soft);
+}
+
+/* ==========================================================================
+   7. Rounders-Style Comments System (Threaded, Author Highlight, Pingbacks)
+   ========================================================================== */
+.rr-comments-area {
+  margin-top: 22px;
+  background: var(--rr-cream-light);
+  border: var(--rr-border);
+  box-shadow: 3px 3px 0 var(--rr-ink);
+}
+
+.rr-comments-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: var(--rr-lavender);
+  border-bottom: var(--rr-border);
+}
+
+.rr-comments-title {
+  margin: 0;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.rr-comments-count-pill {
+  padding: 2px 8px;
+  background: var(--rr-cream);
+  border: var(--rr-border-thin);
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.rr-comments-inner {
+  padding: 16px;
+}
+
+.rr-comment-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rr-comment-list .children {
+  list-style: none;
+  margin: 10px 0 0 22px;
+  padding: 0 0 0 12px;
+  border-left: 1.5px solid var(--rr-ink);
+}
+
+.rr-comment-item {
+  margin-bottom: 14px;
+}
+
+.rr-comment-card {
+  border: var(--rr-border);
+  background: #FFFFFF;
+}
+
+/* Post Author Highlight (Classic Rounders signature) */
+.bypostauthor > .rr-comment-card {
+  background: #FFF6FA;
+}
+
+.bypostauthor > .rr-comment-card .rr-comment-meta-bar {
+  background: var(--rr-pink);
+}
+
+.rr-comment-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--rr-apricot);
+  border-bottom: var(--rr-border-thin);
+  font-size: 0.8rem;
+}
+
+.rr-comment-author-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rr-comment-avatar {
+  width: 28px;
+  height: 28px;
+  border: var(--rr-border-thin);
+  border-radius: 2px;
+  background: var(--rr-cream);
+  flex-shrink: 0;
+}
+
+.rr-comment-author-name {
+  font-weight: 700;
+}
+
+.rr-author-badge {
+  padding: 1px 5px;
+  background: var(--rr-ink);
+  color: var(--rr-cream);
+  font-family: var(--rr-font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+}
+
+.rr-comment-time {
+  font-family: var(--rr-font-mono);
+  font-size: 0.72rem;
+  color: var(--rr-ink-soft);
+  text-decoration: none;
+}
+
+.rr-comment-body {
+  padding: 11px 12px;
+  font-size: 0.91rem;
+}
+
+.rr-comment-body p:last-child {
+  margin-bottom: 0;
+}
+
+.rr-comment-awaiting {
+  margin: 0 0 8px;
+  padding: 4px 8px;
+  background: var(--rr-lime);
+  border: var(--rr-border-thin);
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+}
+
+.rr-comment-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 5px 10px;
+  border-top: 1px dashed rgba(26, 10, 34, 0.35);
+  background: var(--rr-cream);
+}
+
+.comment-reply-link,
+.rr-comment-edit-link {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--rr-lime);
+  border: var(--rr-border-thin);
+  font-family: var(--rr-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.comment-reply-link:hover {
+  background: var(--rr-coral);
+  color: #FFFFFF;
+}
+
+/* Pingbacks / Trackbacks Box */
+.rr-pingbacks {
+  margin: 18px 0;
+  padding: 10px 12px;
+  background: var(--rr-cream);
+  border: var(--rr-border-thin);
+}
+
+.rr-pingbacks-title {
+  margin: 0 0 6px;
+  font-family: var(--rr-font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.rr-pingbacks ol {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+}
+
+/* Comment Form */
+.comment-respond {
+  margin-top: 18px;
+  padding: 14px;
+  background: #FFFFFF;
+  border: var(--rr-border);
+}
+
+.comment-reply-title {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#cancel-comment-reply-link {
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  padding: 2px 7px;
+  background: var(--rr-pink);
+  border: var(--rr-border-thin);
+  text-decoration: none;
+}
+
+.rr-comment-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.comment-form label {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--rr-font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.comment-form input[type="text"],
+.comment-form input[type="email"],
+.comment-form input[type="url"],
+.comment-form textarea {
+  width: 100%;
+  padding: 7px 9px;
+  background: var(--rr-cream-light);
+  border: var(--rr-border);
+  font-family: var(--rr-font-body);
+  font-size: 0.9rem;
+  color: var(--rr-ink);
+}
+
+.comment-form input:focus,
+.comment-form textarea:focus {
+  outline: none;
+  background: #FFFFFF;
+  box-shadow: 2px 2px 0 var(--rr-lavender);
+}
+
+.comment-form-cookies-consent {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+}
+
+.comment-form-cookies-consent label {
+  display: inline;
+  margin: 0;
+  font-family: var(--rr-font-body);
+  font-weight: 400;
+}
+
+.form-submit {
+  margin-bottom: 0;
+}
+
+.comment-form .submit {
+  padding: 7px 18px;
+  background: var(--rr-lime);
+  border: var(--rr-border);
+  box-shadow: var(--rr-shadow);
+  font-family: var(--rr-font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--rr-ink);
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.14s ease;
+}
+
+.comment-form .submit:hover {
+  background: var(--rr-coral);
+  color: #FFFFFF;
+}
+
+.comment-form .submit:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* Comment Syntax Guide Box (under Post a Comment) */
+.rr-comment-guide {
+  margin: 0 0 14px;
+  border: var(--rr-border-thin);
+  background: var(--rr-cream-light);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.rr-comment-guide-head {
+  padding: 4px 10px;
+  background: var(--rr-apricot);
+  border-bottom: var(--rr-border-thin);
+  font-family: var(--rr-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.rr-comment-guide-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.rr-comment-guide-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rr-comment-guide-label {
+  font-family: var(--rr-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--rr-ink);
+}
+
+.rr-comment-guide-code {
+  display: inline-block;
+  padding: 2px 6px;
+  background: var(--rr-cream);
+  border: 1px solid rgba(26, 10, 34, 0.55);
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.rr-comment-guide-note {
+  margin: 0;
+  padding: 5px 10px;
+  border-top: 1px dashed rgba(26, 10, 34, 0.35);
+  font-size: 0.75rem;
+  color: var(--rr-ink-soft);
+}
+
+/* MathJax Narrow-Column Responsive Safety */
+mjx-container {
+  max-width: 100%;
+}
+
+mjx-container[display="true"] {
+  display: block !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px;
+  margin: 0.9em 0 !important;
+}
+
+/* ==========================================================================
+   8. Retro Browser Status Bar Footer
+   ========================================================================== */
+.rr-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 14px;
+  background: var(--rr-apricot);
+  border-top: var(--rr-border);
+  font-family: var(--rr-font-mono);
+  font-size: 0.75rem;
+}
+
+.rr-statusbar-left,
+.rr-statusbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rr-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rr-coral);
+  border: 1px solid var(--rr-ink);
+  display: inline-block;
+}
+
+/* ==========================================================================
+   9. Redesigned Back2Top (Mini Retro Browser Window + Scroll Progress Bar)
+   ========================================================================== */
+.rr-back2top {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 90;
+  width: 48px;
+  padding: 0;
+  background: var(--rr-apricot);
+  border: var(--rr-border);
+  box-shadow: 3px 3px 0 var(--rr-ink);
+  color: var(--rr-ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, background-color 0.14s ease;
+}
+
+.rr-back2top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.rr-back2top:hover {
+  background: var(--rr-pink);
+}
+
+.rr-back2top:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--rr-ink);
+}
+
+/* Mini browser chrome strip inside Back2Top */
+.rr-back2top-bar {
+  height: 11px;
+  background: var(--rr-lavender);
+  border-bottom: var(--rr-border-thin);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Live scroll-progress fill inside the mini title bar */
+.rr-back2top-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: var(--rr-lime);
+  transition: width 0.08s linear;
+}
+
+.rr-back2top-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 0 4px;
+  line-height: 1;
+}
+
+.rr-back2top-label {
+  margin-top: 2px;
+  font-family: var(--rr-font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   10. 404 Error Panel & WordPress Alignment Helpers
+   ========================================================================== */
+.rr-404-box {
+  padding: 28px 20px;
+  text-align: center;
+  background: var(--rr-cream-light);
+  border: var(--rr-border);
+}
+
+.rr-404-code {
+  margin: 0 0 8px;
+  font-family: var(--rr-font-display);
+  font-size: 3.2rem;
+  line-height: 1;
+}
+
+.aligncenter { margin: 1em auto; display: block; }
+.alignleft   { float: left; margin: 0.4em 1.2em 0.8em 0; }
+.alignright  { float: right; margin: 0.4em 0 0.8em 1.2em; }
+
+.wp-caption {
+  max-width: 100%;
+  border: var(--rr-border-thin);
+  background: var(--rr-cream);
+  padding: 5px;
+  margin-bottom: 1em;
+}
+
+.wp-caption-text {
+  margin: 5px 0 0;
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   10B. Post Content Image Frames (Single Retro Frame, Zero Double Borders)
+   ========================================================================== */
+.rr-entry-content :where(img:not(.emoji):not(.wp-smiley)) {
+  margin: 1.25em auto;
+  padding: 6px;
+  background: var(--rr-apricot);
+  border: var(--rr-border);
+  box-shadow: 3px 3px 0 var(--rr-ink);
+  transition: background-color 0.14s ease;
+}
+
+.rr-entry-content figure.wp-block-image,
+.rr-entry-content .wp-block-image > figure,
+.rr-entry-content .wp-caption {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.25em auto;
+  padding: 6px;
+  background: var(--rr-apricot);
+  border: var(--rr-border);
+  box-shadow: 3px 3px 0 var(--rr-ink);
+  transition: background-color 0.14s ease;
+}
+
+/* Prevent outer wrapper div.wp-block-image from drawing a second frame */
+.rr-entry-content div.wp-block-image {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.rr-entry-content figure.wp-block-image img,
+.rr-entry-content .wp-block-image > figure img,
+.rr-entry-content .wp-caption img {
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  border: var(--rr-border-thin);
+  box-shadow: none;
+}
+
+.rr-entry-content figure.wp-block-image.alignleft,
+.rr-entry-content .wp-block-image > figure.alignleft,
+.rr-entry-content .wp-caption.alignleft {
+  margin: 0.4em 1.2em 0.9em 0;
+}
+
+.rr-entry-content figure.wp-block-image.alignright,
+.rr-entry-content .wp-block-image > figure.alignright,
+.rr-entry-content .wp-caption.alignright {
+  margin: 0.4em 0 0.9em 1.2em;
+}
+
+.rr-entry-content figure.wp-block-image figcaption,
+.rr-entry-content .wp-block-image > figure figcaption,
+.rr-entry-content .wp-caption .wp-caption-text {
+  margin: 6px 0 0;
+  padding-top: 5px;
+  border-top: 1px dashed rgba(26, 10, 34, 0.35);
+  font-family: var(--rr-font-mono);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--rr-ink);
+}
+
+.rr-entry-content .wp-block-gallery figure.wp-block-image {
+  width: auto;
+  margin: 0;
+  padding: 4px;
+  box-shadow: 2px 2px 0 var(--rr-ink);
+}
+
+.rr-entry-content a:has(> img):hover {
+  background: transparent;
+}
+
+.rr-entry-content :where(a:hover > img:not(.emoji):not(.wp-smiley)),
+.rr-entry-content figure.wp-block-image:has(a:hover),
+.rr-entry-content .wp-block-image > figure:has(a:hover),
+.rr-entry-content .wp-caption:has(a:hover) {
+  background: var(--rr-pink);
+}
+
+.rr-entry-content img.emoji,
+.rr-entry-content img.wp-smiley {
+  display: inline;
+  margin: 0 0.1em;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* ==========================================================================
+   11. Lightweight Responsive Breakpoints (Zero Framework)
+   ========================================================================== */
+@media (max-width: 760px) {
+  body {
+    padding: 8px 6px 24px;
+  }
+
+  .rr-workspace {
+    grid-template-columns: 1fr;
+    padding: 14px 12px 20px;
+  }
+
+  .rr-masthead {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 14px 12px;
+  }
+
+  .rr-nav-toggle {
+    display: inline-block;
+  }
+
+  .rr-tabs-menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 8px;
+  }
+
+  .rr-tabs-menu.is-open {
+    display: flex;
+  }
+
+  .rr-tabs-menu > li > a {
+    border-bottom: var(--rr-border);
+    border-radius: 3px;
+    top: 0;
+  }
+
+  .rr-tabs-menu .sub-menu {
+    position: static;
+    box-shadow: none;
+    margin-top: 3px;
+    padding-left: 10px;
+  }
+
+  .rr-tabs-menu > li.current-menu-item > a,
+  .rr-tabs-menu > li.current_page_item > a {
+    box-shadow: none;
+  }
+
+  .rr-archive-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rr-archive-post-row {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+
+  .rr-comment-guide-list {
+    grid-template-columns: 1fr;
+  }
+
+  .rr-comment-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rr-comment-list .children {
+    margin-left: 10px;
+    padding-left: 8px;
+  }
+
+  .rr-post-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .rr-back2top {
+    right: 12px;
+    bottom: 14px;
+    width: 42px;
+  }
+}
+
+/* ==========================================================================
+   12. 80s Glossy Pop Prism.js Code Theme (Scoped to override default Prism CSS)
+   ========================================================================== */
+.rr-browser-window .rr-code-window {
+  border: 1.5px solid #1A0A22;
+  background: #1D1029;
+  box-shadow: 3px 3px 0 #1A0A22;
+}
+
+.rr-browser-window .rr-code-header {
+  background: #E29BFF;
+  border-bottom: 1.5px solid #1A0A22;
+  color: #1A0A22;
+}
+
+.rr-browser-window .rr-code-dots span {
+  border-color: #1A0A22;
+}
+
+.rr-browser-window .rr-code-dots span:nth-child(1) { background: #FF4163; }
+.rr-browser-window .rr-code-dots span:nth-child(2) { background: #FFD064; }
+.rr-browser-window .rr-code-dots span:nth-child(3) { background: #38D9FF; }
+
+.rr-browser-window .rr-code-copy {
+  background: #FFFFFF;
+  border-color: #1A0A22;
+  color: #1A0A22;
+}
+
+.rr-browser-window .rr-code-copy:hover {
+  background: #38D9FF;
+}
+
+.rr-browser-window .rr-code-copy.is-copied {
+  background: #FF4163;
+  color: #FFFFFF;
+}
+
+.rr-browser-window code[class*="language-"],
+.rr-browser-window pre[class*="language-"],
+.rr-browser-window .rr-code-window pre {
+  color: #FFF5F8;
+  background: #1D1029;
+}
+
+.rr-browser-window pre[class*="language-"]::selection,
+.rr-browser-window pre[class*="language-"] ::selection,
+.rr-browser-window code[class*="language-"]::selection,
+.rr-browser-window code[class*="language-"] ::selection {
+  background: rgba(255, 65, 99, 0.35);
+  color: #FFFFFF;
+}
+
+.rr-browser-window .token.comment,
+.rr-browser-window .token.prolog,
+.rr-browser-window .token.doctype,
+.rr-browser-window .token.cdata {
+  color: #C792EA;
+}
+
+.rr-browser-window .token.punctuation {
+  color: #F4D1FF;
+}
+
+.rr-browser-window .token.property,
+.rr-browser-window .token.tag,
+.rr-browser-window .token.constant,
+.rr-browser-window .token.symbol,
+.rr-browser-window .token.deleted,
+.rr-browser-window .token.atrule,
+.rr-browser-window .token.attr-value,
+.rr-browser-window .token.keyword {
+  color: #FF6B8B;
+}
+
+.rr-browser-window .token.boolean,
+.rr-browser-window .token.number,
+.rr-browser-window .token.function,
+.rr-browser-window .token.class-name {
+  color: #FFD064;
+}
+
+.rr-browser-window .token.selector,
+.rr-browser-window .token.attr-name,
+.rr-browser-window .token.string,
+.rr-browser-window .token.char,
+.rr-browser-window .token.builtin,
+.rr-browser-window .token.inserted {
+  color: #38D9FF;
+}
+
+.rr-browser-window .token.operator,
+.rr-browser-window .token.entity,
+.rr-browser-window .token.url {
+  color: #FF8669;
+}
+
+.rr-browser-window .token.regex,
+.rr-browser-window .token.important,
+.rr-browser-window .token.variable {
+  color: #E29BFF;
+}
+
+.rr-browser-window .rr-code-window pre::-webkit-scrollbar-track {
+  background: #14091E;
+}
+
+.rr-browser-window .rr-code-window pre::-webkit-scrollbar-thumb {
+  background: #FF90AE;
+  border-color: #1A0A22;
+}
