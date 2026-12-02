@@ -1,0 +1,204 @@
+/**
+ * Prism.js Custom Theme: Retro Browser Dark Player
+ * Palette synced directly with sample.jpg Panel 2 (dark viewport #272427 + pastel accents)
+ */
+
+.rr-code-window {
+  margin: 1.25em 0;
+  border: 1.5px solid #231F20;
+  background: #272427;
+  box-shadow: 2px 2px 0 #231F20;
+  overflow: hidden;
+}
+
+.rr-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background: #9B9AC8;
+  border-bottom: 1.5px solid #231F20;
+  color: #231F20;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.rr-code-header-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.rr-code-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.rr-code-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid #231F20;
+  display: inline-block;
+}
+
+.rr-code-dots span:nth-child(1) { background: #F5A9CB; }
+.rr-code-dots span:nth-child(2) { background: #F6D28B; }
+.rr-code-dots span:nth-child(3) { background: #BEE089; }
+
+.rr-code-lang {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rr-code-copy {
+  padding: 1px 8px;
+  background: #FAF3DC;
+  border: 1px solid #231F20;
+  color: #231F20;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rr-code-copy:hover {
+  background: #BEE089;
+}
+
+.rr-code-copy.is-copied {
+  background: #F5A9CB;
+}
+
+/* Base Prism Code Block */
+code[class*="language-"],
+pre[class*="language-"],
+.rr-code-window pre {
+  color: #FAF3DC;
+  background: #272427;
+  font-family: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.84rem;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  line-height: 1.62;
+  tab-size: 4;
+  hyphens: none;
+}
+
+pre[class*="language-"],
+.rr-code-window pre {
+  padding: 14px 16px;
+  margin: 0;
+  overflow-x: auto;
+  border: 0;
+}
+
+/* Standalone pre without JS wrapper fallback */
+.rr-entry-content > pre[class*="language-"],
+.rr-entry-content > pre.wp-block-code {
+  margin: 1.25em 0;
+  border: 1.5px solid #231F20;
+  box-shadow: 2px 2px 0 #231F20;
+}
+
+pre[class*="language-"]::selection,
+pre[class*="language-"] ::selection,
+code[class*="language-"]::selection,
+code[class*="language-"] ::selection {
+  background: rgba(155, 154, 200, 0.38);
+  color: #FAF3DC;
+}
+
+/* Syntax Token Colors (Matched to Retro Pastel Palette) */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #A6A5CE; /* Muted lavender */
+  font-style: italic;
+}
+
+.token.punctuation {
+  color: #E3DAC0; /* Soft warm cream */
+}
+
+.token.namespace {
+  opacity: 0.8;
+}
+
+.token.property,
+.token.tag,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: #F5A9CB; /* Pastel bubblegum pink */
+}
+
+.token.boolean,
+.token.number {
+  color: #F6D28B; /* Butter apricot */
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: #BEE089; /* Pastel lime green */
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  color: #F8DF9D; /* Light apricot */
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: #F5A9CB; /* Pastel pink */
+  font-weight: 700;
+}
+
+.token.function,
+.token.class-name {
+  color: #F6D28B; /* Warm apricot */
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  color: #C9C8EE; /* Bright periwinkle */
+}
+
+.token.important,
+.token.bold {
+  font-weight: 700;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+.token.entity {
+  cursor: help;
+}
+
+/* Subtle dark scrollbar for code blocks */
+.rr-code-window pre::-webkit-scrollbar {
+  height: 8px;
+}
+.rr-code-window pre::-webkit-scrollbar-track {
+  background: #1D1A1D;
+}
+.rr-code-window pre::-webkit-scrollbar-thumb {
+  background: #9B9AC8;
+  border: 1px solid #231F20;
+}
