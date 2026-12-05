@@ -103,17 +103,17 @@ $rr_comment_count = get_comments_number();
 
 		$rr_comment_guide .= '<li class="rr-comment-guide-item">';
 		$rr_comment_guide .= '<span class="rr-comment-guide-label">Inline Math (LaTeX)</span>';
-		$rr_comment_guide .= '<code class="rr-comment-guide-code">$E = mc^2$ or \(E = mc^2\)</code>';
+		$rr_comment_guide .= '<code class="rr-comment-guide-code">$E = mc^2$' . "\n" . ' or ' . "\n" . '\(E = mc^2\)</code>';
 		$rr_comment_guide .= '</li>';
 
 		$rr_comment_guide .= '<li class="rr-comment-guide-item">';
 		$rr_comment_guide .= '<span class="rr-comment-guide-label">Display Math (Block)</span>';
-		$rr_comment_guide .= '<code class="rr-comment-guide-code">$$\int_0^\infty e^{-x^2}\,dx$$ or \[...\]</code>';
+		$rr_comment_guide .= '<code class="rr-comment-guide-code">$$\int_0^\infty e^{-x^2}\,dx$$' . "\n" . ' or ' . "\n" . '\[...\]</code>';
 		$rr_comment_guide .= '</li>';
 
 		$rr_comment_guide .= '<li class="rr-comment-guide-item">';
 		$rr_comment_guide .= '<span class="rr-comment-guide-label">Inline Code</span>';
-		$rr_comment_guide .= '<code class="rr-comment-guide-code">`inline code` or &lt;code&gt;code&lt;/code&gt;</code>';
+		$rr_comment_guide .= '<code class="rr-comment-guide-code">`inline code`' . "\n" . ' or ' . "\n" . '&lt;code&gt;code&lt;/code&gt;</code>';
 		$rr_comment_guide .= '</li>';
 
 		$rr_comment_guide .= '<li class="rr-comment-guide-item">';
