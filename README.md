@@ -4,7 +4,7 @@ A lightweight, zero-Bootstrap, 100% English, traditional narrow two-column WordP
 
 ## Key Features
 - **Default Skin: 80s Memphis Pop** (`style.css`), plus 6 ready-to-swap skin stylesheets included in the theme root:
-  - `style_Memphis_pop.css` — 80s Memphis Pop (default active `style.css`)
+  - `style_memphis_pop.css` — 80s Memphis Pop (default active `style.css`)
   - `style_mp_enamel.css` — 80s Memphis Pop + Hard-Edge Enamel Gloss & Zigzag / Halftone accents
   - `style_nasapunk.css` — Luminous NASA-punk / Constellation Aerospace (imports Michroma / Share Tech Mono / Barlow via Bunny Fonts)
   - `style_60.css` — 1960s Mid-Century Modern & Swiss International Typographic style
