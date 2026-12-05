@@ -1,17 +1,17 @@
 /*
 Theme Name: Retro 2-Col
-Theme URI: https://example.com/retro-2-col
-Author: Custom Retro Design
-Author URI: https://example.com
-Description: A lightweight, zero-Bootstrap, two-column narrow WordPress theme crafted in high-end Luminous NASA-punk / Constellation Aerospace aesthetics: crisp studio-lit molded white polycarbonate surfaces, translucent orbital navy HUD glass, deep red/orange/gold/cobalt telemetry spectrum, and authentic 1970s wide-stance aerospace typography (Michroma + Share Tech Mono + Barlow).
-Version: 2.4.0
+Theme URI: https://github.com/Shirui816/wp-retro-2-col
+Author: @Nox
+Author URI: https://www.shirui.me/blog
+Description: A lightweight, zero-Bootstrap, two-column narrow WordPress theme combining classic narrow two-column blog functionality (rich threaded comments, profile & multi-module sidebar) with a retro pastel browser UI aesthetic and matching Prism.js syntax highlighting.
+Version: 1.0.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-License: GNU General Public License v2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License: BSD-3-Clause license
+License URI: https://opensource.org/license/bsd-3-clause
 Text Domain: retro-2-col
-Tags: two-columns, right-sidebar, custom-menu, threaded-comments, blog, nasapunk, aerospace, lightweight
+Tags: two-columns, right-sidebar, custom-menu, threaded-comments, blog, retro, lightweight
 */
 
 /* Authentic 1970s Aerospace & Telemetry Typography */
