@@ -2,12 +2,12 @@
 /**
  * Single Post Template
  *
- * @package Retro_Rounders
+ * @package Retro_2_Col
  */
 
 get_header();
 ?>
-<main id="main-content" class="rr-main">
+<main id="main-content" class="r2c-main">
 	<?php
 	while ( have_posts() ) :
 		the_post();
@@ -17,19 +17,19 @@ get_header();
 		$next_post = get_next_post();
 		if ( $prev_post || $next_post ) :
 			?>
-			<nav class="rr-post-nav" aria-label="<?php esc_attr_e( 'Post navigation', 'retro-rounders' ); ?>">
+			<nav class="r2c-post-nav" aria-label="<?php esc_attr_e( 'Post navigation', 'retro-2-col' ); ?>">
 				<div>
 					<?php if ( $prev_post ) : ?>
 						<a href="<?php echo esc_url( get_permalink( $prev_post ) ); ?>">
-							<span class="rr-post-nav-label"><?php esc_html_e( '← Previous Post', 'retro-rounders' ); ?></span>
+							<span class="r2c-post-nav-label"><?php esc_html_e( '← Previous Post', 'retro-2-col' ); ?></span>
 							<strong><?php echo esc_html( get_the_title( $prev_post ) ); ?></strong>
 						</a>
 					<?php endif; ?>
 				</div>
-				<div class="rr-post-nav-next">
+				<div class="r2c-post-nav-next">
 					<?php if ( $next_post ) : ?>
 						<a href="<?php echo esc_url( get_permalink( $next_post ) ); ?>">
-							<span class="rr-post-nav-label"><?php esc_html_e( 'Next Post →', 'retro-rounders' ); ?></span>
+							<span class="r2c-post-nav-label"><?php esc_html_e( 'Next Post →', 'retro-2-col' ); ?></span>
 							<strong><?php echo esc_html( get_the_title( $next_post ) ); ?></strong>
 						</a>
 					<?php endif; ?>

@@ -1,15 +1,15 @@
 <?php
 /**
- * Retro Rounders Theme Functions
+ * Retro 2-Col Theme Functions
  *
- * @package Retro_Rounders
+ * @package Retro_2_Col
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RR_THEME_VERSION', '1.3.1' );
+define( 'R2C_THEME_VERSION', '1.0.0' );
 
 /**
  * Enable WordPress Classic Links Manager (Blogroll) for Sidebar
@@ -19,8 +19,8 @@ add_filter( 'pre_option_link_manager_enabled', '__return_true' );
 /**
  * Theme Setup
  */
-function retro_rounders_setup() {
-	load_theme_textdomain( 'retro-rounders', get_template_directory() . '/languages' );
+function retro_2_col_setup() {
+	load_theme_textdomain( 'retro-2-col', get_template_directory() . '/languages' );
 
 	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'title-tag' );
@@ -41,38 +41,38 @@ function retro_rounders_setup() {
 
 	register_nav_menus(
 		array(
-			'primary'  => __( 'Top Browser Tabs (Hyperlinks)', 'retro-rounders' ),
-			'blogroll' => __( 'Sidebar Friend Links / Blogroll', 'retro-rounders' ),
+			'primary'  => __( 'Top Browser Tabs (Hyperlinks)', 'retro-2-col' ),
+			'blogroll' => __( 'Sidebar Friend Links / Blogroll', 'retro-2-col' ),
 		)
 	);
 }
-add_action( 'after_setup_theme', 'retro_rounders_setup' );
+add_action( 'after_setup_theme', 'retro_2_col_setup' );
 
 /**
  * Set content width for traditional narrow column
  */
-function retro_rounders_content_width() {
-	$GLOBALS['content_width'] = apply_filters( 'retro_rounders_content_width', 580 );
+function retro_2_col_content_width() {
+	$GLOBALS['content_width'] = apply_filters( 'retro_2_col_content_width', 580 );
 }
-add_action( 'after_setup_theme', 'retro_rounders_content_width', 0 );
+add_action( 'after_setup_theme', 'retro_2_col_content_width', 0 );
 
 /**
- * Register Rounders-Style Sidebar Widget Area
+ * Register Right Sidebar Widget Area
  */
-function retro_rounders_widgets_init() {
+function retro_2_col_widgets_init() {
 	register_sidebar(
 		array(
-			'name'          => __( 'Main Sidebar (Rounders Column)', 'retro-rounders' ),
+			'name'          => __( 'Main Sidebar (Right Column)', 'retro-2-col' ),
 			'id'            => 'sidebar-1',
-			'description'   => __( 'Widgets appear in the right narrow column with retro color-blocked headers.', 'retro-rounders' ),
-			'before_widget' => '<section id="%1$s" class="rr-widget %2$s">',
+			'description'   => __( 'Widgets appear in the right narrow column with retro color-blocked headers.', 'retro-2-col' ),
+			'before_widget' => '<section id="%1$s" class="r2c-widget %2$s">',
 			'after_widget'  => '</section>',
-			'before_title'  => '<h2 class="rr-widget-title">',
+			'before_title'  => '<h2 class="r2c-widget-title">',
 			'after_title'   => '</h2>',
 		)
 	);
 }
-add_action( 'widgets_init', 'retro_rounders_widgets_init' );
+add_action( 'widgets_init', 'retro_2_col_widgets_init' );
 
 /* ==========================================================================
    Built-in Full Archive Route (Works automatically even without creating a Page)
@@ -81,16 +81,16 @@ add_action( 'widgets_init', 'retro_rounders_widgets_init' );
 /**
  * Register custom query variable for built-in Full Archive page
  */
-function retro_rounders_query_vars( $vars ) {
-	$vars[] = 'rr_archive';
+function retro_2_col_query_vars( $vars ) {
+	$vars[] = 'r2c_archive';
 	return $vars;
 }
-add_filter( 'query_vars', 'retro_rounders_query_vars' );
+add_filter( 'query_vars', 'retro_2_col_query_vars' );
 
 /**
  * Find an existing published Archive page (if user created one using template or slug)
  */
-function retro_rounders_get_archive_page_id() {
+function retro_2_col_get_archive_page_id() {
 	static $cached_id = null;
 	if ( null !== $cached_id ) {
 		return $cached_id;
@@ -126,22 +126,22 @@ function retro_rounders_get_archive_page_id() {
 /**
  * Return the URL for the fixed Archive tab
  */
-function retro_rounders_get_archive_url() {
-	$archive_page_id = retro_rounders_get_archive_page_id();
+function retro_2_col_get_archive_url() {
+	$archive_page_id = retro_2_col_get_archive_page_id();
 	if ( $archive_page_id > 0 ) {
 		return get_permalink( $archive_page_id );
 	}
-	return add_query_arg( 'rr_archive', 'all', home_url( '/' ) );
+	return add_query_arg( 'r2c_archive', 'all', home_url( '/' ) );
 }
 
 /**
  * Check if the current request is the Full Archive view
  */
-function retro_rounders_is_full_archive() {
-	if ( 'all' === get_query_var( 'rr_archive' ) ) {
+function retro_2_col_is_full_archive() {
+	if ( 'all' === get_query_var( 'r2c_archive' ) ) {
 		return true;
 	}
-	$archive_page_id = retro_rounders_get_archive_page_id();
+	$archive_page_id = retro_2_col_get_archive_page_id();
 	if ( $archive_page_id > 0 && is_page( $archive_page_id ) ) {
 		return true;
 	}
@@ -149,10 +149,10 @@ function retro_rounders_is_full_archive() {
 }
 
 /**
- * Route /?rr_archive=all cleanly to page-archive.php (200 OK, proper document title)
+ * Route /?r2c_archive=all cleanly to page-archive.php (200 OK, proper document title)
  */
-function retro_rounders_archive_template_include( $template ) {
-	if ( 'all' === get_query_var( 'rr_archive' ) ) {
+function retro_2_col_archive_template_include( $template ) {
+	if ( 'all' === get_query_var( 'r2c_archive' ) ) {
 		global $wp_query;
 		if ( $wp_query ) {
 			$wp_query->is_404  = false;
@@ -167,18 +167,18 @@ function retro_rounders_archive_template_include( $template ) {
 	}
 	return $template;
 }
-add_filter( 'template_include', 'retro_rounders_archive_template_include' );
+add_filter( 'template_include', 'retro_2_col_archive_template_include' );
 
 /**
  * Set clean browser <title> for virtual Full Archive view
  */
-function retro_rounders_archive_document_title( $parts ) {
-	if ( 'all' === get_query_var( 'rr_archive' ) ) {
-		$parts['title'] = __( 'Archive', 'retro-rounders' );
+function retro_2_col_archive_document_title( $parts ) {
+	if ( 'all' === get_query_var( 'r2c_archive' ) ) {
+		$parts['title'] = __( 'Archive', 'retro-2-col' );
 	}
 	return $parts;
 }
-add_filter( 'document_title_parts', 'retro_rounders_archive_document_title' );
+add_filter( 'document_title_parts', 'retro_2_col_archive_document_title' );
 
 /* ==========================================================================
    Top Browser Tabs: Home -> Pages -> Archive -> Hyperlinks
@@ -187,7 +187,7 @@ add_filter( 'document_title_parts', 'retro_rounders_archive_document_title' );
 /**
  * Helper: Determine whether a URL points outside this WordPress site
  */
-function retro_rounders_is_external_url( $url ) {
+function retro_2_col_is_external_url( $url ) {
 	if ( empty( $url ) ) {
 		return false;
 	}
@@ -212,7 +212,7 @@ function retro_rounders_is_external_url( $url ) {
 /**
  * Helper: Normalize URL for deduplication
  */
-function retro_rounders_normalize_url( $url ) {
+function retro_2_col_normalize_url( $url ) {
 	$url = trim( (string) $url );
 	$url = preg_replace( '#^https?://#i', '', $url );
 	$url = preg_replace( '#^www\.#i', '', $url );
@@ -225,20 +225,20 @@ function retro_rounders_normalize_url( $url ) {
  * - Removes duplicate Archive link (Archive is always fixed after Pages)
  * - Removes duplicate top-level WP Pages that are already auto-iterated before Archive
  */
-function retro_rounders_filter_primary_menu_objects( $items, $args ) {
+function retro_2_col_filter_primary_menu_objects( $items, $args ) {
 	if ( empty( $args->theme_location ) || 'primary' !== $args->theme_location ) {
 		return $items;
 	}
 
-	$home_norm        = retro_rounders_normalize_url( home_url( '/' ) );
-	$archive_norm     = retro_rounders_normalize_url( retro_rounders_get_archive_url() );
-	$auto_page_ids    = isset( $GLOBALS['rr_auto_listed_page_ids'] ) ? (array) $GLOBALS['rr_auto_listed_page_ids'] : array();
-	$auto_page_urls   = isset( $GLOBALS['rr_auto_listed_page_urls'] ) ? (array) $GLOBALS['rr_auto_listed_page_urls'] : array();
+	$home_norm        = retro_2_col_normalize_url( home_url( '/' ) );
+	$archive_norm     = retro_2_col_normalize_url( retro_2_col_get_archive_url() );
+	$auto_page_ids    = isset( $GLOBALS['r2c_auto_listed_page_ids'] ) ? (array) $GLOBALS['r2c_auto_listed_page_ids'] : array();
+	$auto_page_urls   = isset( $GLOBALS['r2c_auto_listed_page_urls'] ) ? (array) $GLOBALS['r2c_auto_listed_page_urls'] : array();
 	$filtered         = array();
 
 	foreach ( $items as $item ) {
 		if ( 0 === (int) $item->menu_item_parent ) {
-			$item_norm = retro_rounders_normalize_url( $item->url );
+			$item_norm = retro_2_col_normalize_url( $item->url );
 
 			// Skip Home or Archive duplicates
 			if ( $item_norm === $home_norm || $item_norm === $archive_norm ) {
@@ -259,18 +259,18 @@ function retro_rounders_filter_primary_menu_objects( $items, $args ) {
 
 	return $filtered;
 }
-add_filter( 'wp_nav_menu_objects', 'retro_rounders_filter_primary_menu_objects', 10, 2 );
+add_filter( 'wp_nav_menu_objects', 'retro_2_col_filter_primary_menu_objects', 10, 2 );
 
 /**
  * Automatically open External Links in a new tab (_blank) while keeping Internal Links in current tab
  */
-function retro_rounders_nav_link_attributes( $atts, $item, $args ) {
+function retro_2_col_nav_link_attributes( $atts, $item, $args ) {
 	if ( empty( $args->theme_location ) || ! in_array( $args->theme_location, array( 'primary', 'blogroll' ), true ) ) {
 		return $atts;
 	}
 
 	$href = isset( $atts['href'] ) ? $atts['href'] : '';
-	if ( retro_rounders_is_external_url( $href ) ) {
+	if ( retro_2_col_is_external_url( $href ) ) {
 		$atts['target'] = '_blank';
 		$existing_rel   = isset( $atts['rel'] ) ? trim( $atts['rel'] ) : '';
 		$rel_parts      = array_filter( explode( ' ', $existing_rel ) );
@@ -287,33 +287,50 @@ function retro_rounders_nav_link_attributes( $atts, $item, $args ) {
 
 	return $atts;
 }
-add_filter( 'nav_menu_link_attributes', 'retro_rounders_nav_link_attributes', 10, 3 );
+add_filter( 'nav_menu_link_attributes', 'retro_2_col_nav_link_attributes', 10, 3 );
 
 /**
- * Add .rr-tab-external CSS class to external menu links so we can show a subtle ↗ marker
+ * Add .r2c-tab-external CSS class to external menu links so we can show a subtle ↗ marker
  */
-function retro_rounders_nav_menu_css_class( $classes, $item, $args ) {
+function retro_2_col_nav_menu_css_class( $classes, $item, $args ) {
 	if ( ! empty( $args->theme_location ) && in_array( $args->theme_location, array( 'primary', 'blogroll' ), true ) ) {
-		if ( ! empty( $item->url ) && retro_rounders_is_external_url( $item->url ) ) {
-			$classes[] = 'rr-tab-external';
+		if ( ! empty( $item->url ) && retro_2_col_is_external_url( $item->url ) ) {
+			$classes[] = 'r2c-tab-external';
 		}
 	}
 	return $classes;
 }
-add_filter( 'nav_menu_css_class', 'retro_rounders_nav_menu_css_class', 10, 3 );
+add_filter( 'nav_menu_css_class', 'retro_2_col_nav_menu_css_class', 10, 3 );
 
 /**
- * Render the Top Browser Folder Tabs Bar in exact fixed order:
- * 1. Home
- * 2. Published top-level Pages (e.g. About)
- * 3. Archive (fixed link to Full Archive; active on Full Archive & WP archives)
- * 4. Hyperlinks (from Appearance -> Menus -> Top Browser Tabs, external links auto _blank)
+ * Helper: Cleanly truncate a post title for the top browser tab bar
+ * Width 20 fits ~19 Latin chars or ~10 CJK chars comfortably on narrow screens.
  */
-function retro_rounders_render_top_tabs() {
-	$is_full_archive = retro_rounders_is_full_archive();
+function retro_2_col_truncate_tab_title( $title, $max_width = 20 ) {
+	$title = trim( wp_strip_all_tags( (string) $title ) );
+	if ( '' === $title ) {
+		return __( 'Post', 'retro-2-col' );
+	}
+	if ( function_exists( 'mb_strimwidth' ) ) {
+		$short = mb_strimwidth( $title, 0, $max_width, '…', 'UTF-8' );
+		return preg_replace( '/\s+…$/u', '…', $short );
+	}
+	return wp_html_excerpt( $title, $max_width, '…' );
+}
+
+/**
+ * Render the Top Browser Folder Tabs Bar in exact order:
+ * 1. Home
+ * 2. Current Post tab (shown immediately after Home when viewing a single post)
+ * 3. Published top-level Pages (e.g. About)
+ * 4. Archive (fixed link to Full Archive; active on Full Archive & WP archives)
+ * 5. Hyperlinks (from Appearance -> Menus -> Top Browser Tabs, external links auto _blank)
+ */
+function retro_2_col_render_top_tabs() {
+	$is_full_archive = retro_2_col_is_full_archive();
 	$is_archive_view = ( $is_full_archive || is_archive() );
 	$is_home_view    = ( ! $is_full_archive && ( is_front_page() || is_home() ) );
-	$archive_page_id = retro_rounders_get_archive_page_id();
+	$archive_page_id = retro_2_col_get_archive_page_id();
 
 	// Collect published top-level Pages (excluding front/posts/archive pages)
 	$exclude_ids = array();
@@ -346,7 +363,7 @@ function retro_rounders_render_top_tabs() {
 	foreach ( $pages as $pg ) {
 		$pg_url           = get_permalink( $pg->ID );
 		$auto_page_ids[]  = (int) $pg->ID;
-		$auto_page_urls[] = retro_rounders_normalize_url( $pg_url );
+		$auto_page_urls[] = retro_2_col_normalize_url( $pg_url );
 
 		$is_curr    = ( ! $is_full_archive && is_page() && (int) $pg->ID === (int) $current_obj_id );
 		$li_class   = $is_curr ? ' class="page_item current_page_item current-menu-item"' : ' class="page_item"';
@@ -354,8 +371,8 @@ function retro_rounders_render_top_tabs() {
 		$pages_html .= '<li' . $li_class . '><a href="' . esc_url( $pg_url ) . '"' . $aria_curr . '>' . esc_html( $pg->post_title ) . '</a></li>';
 	}
 
-	$GLOBALS['rr_auto_listed_page_ids']  = $auto_page_ids;
-	$GLOBALS['rr_auto_listed_page_urls'] = $auto_page_urls;
+	$GLOBALS['r2c_auto_listed_page_ids']  = $auto_page_ids;
+	$GLOBALS['r2c_auto_listed_page_urls'] = $auto_page_urls;
 
 	// Collect Hyperlinks from Primary menu (deduplicated against Home, Pages, Archive)
 	$hyperlinks_html = '';
@@ -371,22 +388,32 @@ function retro_rounders_render_top_tabs() {
 		);
 	}
 
-	echo '<ul class="rr-tabs-menu">';
+	echo '<ul class="r2c-tabs-menu">';
 
 	// 1. Fixed Home Tab
-	$home_li_class = $is_home_view ? 'rr-tab-home current-menu-item' : 'rr-tab-home';
+	$home_li_class = $is_home_view ? 'r2c-tab-home current-menu-item' : 'r2c-tab-home';
 	$home_aria     = $is_home_view ? ' aria-current="page"' : '';
-	echo '<li class="' . esc_attr( $home_li_class ) . '"><a href="' . esc_url( home_url( '/' ) ) . '"' . $home_aria . '>' . esc_html__( 'Home', 'retro-rounders' ) . '</a></li>';
+	echo '<li class="' . esc_attr( $home_li_class ) . '"><a href="' . esc_url( home_url( '/' ) ) . '"' . $home_aria . '>' . esc_html__( 'Home', 'retro-2-col' ) . '</a></li>';
 
-	// 2. Iterated Published Pages (e.g. About)
+	// 2. Active Single Post Tab (immediately follows Home when viewing a single post)
+	if ( is_single() ) {
+		$post_full_title  = trim( wp_strip_all_tags( get_the_title() ) );
+		$post_short_title = retro_2_col_truncate_tab_title( $post_full_title, 20 );
+		echo '<li class="r2c-tab-current r2c-tab-post current-menu-item">';
+		echo '<a href="' . esc_url( get_permalink() ) . '" title="' . esc_attr( $post_full_title ) . '" aria-current="page">';
+		echo esc_html( $post_short_title );
+		echo '</a></li>';
+	}
+
+	// 3. Iterated Published Pages (e.g. About)
 	echo $pages_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
-	// 3. Fixed Full Archive Tab
-	$archive_li_class = $is_archive_view ? 'rr-tab-archive current-menu-item' : 'rr-tab-archive';
+	// 4. Fixed Full Archive Tab
+	$archive_li_class = $is_archive_view ? 'r2c-tab-archive current-menu-item' : 'r2c-tab-archive';
 	$archive_aria     = $is_archive_view ? ' aria-current="page"' : '';
-	echo '<li class="' . esc_attr( $archive_li_class ) . '"><a href="' . esc_url( retro_rounders_get_archive_url() ) . '"' . $archive_aria . '>' . esc_html__( 'Archive', 'retro-rounders' ) . '</a></li>';
+	echo '<li class="' . esc_attr( $archive_li_class ) . '"><a href="' . esc_url( retro_2_col_get_archive_url() ) . '"' . $archive_aria . '>' . esc_html__( 'Archive', 'retro-2-col' ) . '</a></li>';
 
-	// 4. Iterated Hyperlinks (e.g. My GitHub ↗)
+	// 5. Iterated Hyperlinks (e.g. My GitHub ↗)
 	echo $hyperlinks_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 	echo '</ul>';
@@ -395,7 +422,7 @@ function retro_rounders_render_top_tabs() {
 /**
  * Helper: Safe sanitization for Sidebar Custom HTML (preserves full HTML for admins)
  */
-function retro_rounders_sanitize_custom_html( $input ) {
+function retro_2_col_sanitize_custom_html( $input ) {
 	if ( current_user_can( 'unfiltered_html' ) ) {
 		return $input;
 	}
@@ -405,7 +432,7 @@ function retro_rounders_sanitize_custom_html( $input ) {
 /**
  * Check whether current singular post or its comments contain code blocks
  */
-function retro_rounders_current_view_has_code() {
+function retro_2_col_current_view_has_code() {
 	if ( is_singular() ) {
 		global $post;
 		if ( $post instanceof WP_Post ) {
@@ -430,7 +457,7 @@ function retro_rounders_current_view_has_code() {
 				}
 			}
 		}
-	} elseif ( get_theme_mod( 'rr_prism_load_everywhere', false ) ) {
+	} elseif ( get_theme_mod( 'r2c_prism_load_everywhere', false ) ) {
 		return true;
 	}
 
@@ -440,12 +467,12 @@ function retro_rounders_current_view_has_code() {
 /**
  * Enqueue Lightweight Styles & Scripts (Zero Bootstrap, Zero jQuery required)
  */
-function retro_rounders_enqueue_assets() {
-	// Optional Google Fonts (Archivo Black + Space Grotesk + Space Mono)
-	if ( get_theme_mod( 'rr_enable_google_fonts', true ) ) {
+function retro_2_col_enqueue_assets() {
+	// Optional Bunny Fonts (Archivo Black + Space Grotesk + Space Mono)
+	if ( get_theme_mod( 'r2c_enable_bunny_fonts', true ) ) {
 		wp_enqueue_style(
-			'retro-rounders-fonts',
-			'https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap',
+			'retro-2-col-fonts',
+			'https://fonts.bunny.net/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap',
 			array(),
 			null
 		);
@@ -453,28 +480,28 @@ function retro_rounders_enqueue_assets() {
 
 	// Main lightweight stylesheet
 	wp_enqueue_style(
-		'retro-rounders-style',
+		'retro-2-col-style',
 		get_stylesheet_uri(),
 		array(),
-		RR_THEME_VERSION
+		R2C_THEME_VERSION
 	);
 
 	// Apply Customizer narrow max-width override
-	$max_width = absint( get_theme_mod( 'rr_container_width', 880 ) );
+	$max_width = absint( get_theme_mod( 'r2c_container_width', 880 ) );
 	if ( $max_width >= 720 && $max_width <= 1040 && 880 !== $max_width ) {
 		wp_add_inline_style(
-			'retro-rounders-style',
-			':root { --rr-max-width: ' . $max_width . 'px; }'
+			'retro-2-col-style',
+			':root { --r2c-max-width: ' . $max_width . 'px; }'
 		);
 	}
 
 	// Conditional Prism.js Syntax Highlighting (posts + comments)
-	if ( get_theme_mod( 'rr_enable_prism', true ) && retro_rounders_current_view_has_code() ) {
+	if ( get_theme_mod( 'r2c_enable_prism', true ) && retro_2_col_current_view_has_code() ) {
 		wp_enqueue_style(
-			'retro-rounders-prism-theme',
+			'retro-2-col-prism-theme',
 			get_template_directory_uri() . '/assets/css/prism-retro-browser.css',
-			array( 'retro-rounders-style' ),
-			RR_THEME_VERSION
+			array( 'retro-2-col-style' ),
+			R2C_THEME_VERSION
 		);
 
 		wp_enqueue_script(
@@ -495,9 +522,9 @@ function retro_rounders_enqueue_assets() {
 	}
 
 	// MathJax v3 (LaTeX Math for Posts & Comments, non-blocking defer)
-	if ( get_theme_mod( 'rr_enable_mathjax', true ) ) {
+	if ( get_theme_mod( 'r2c_enable_mathjax', true ) ) {
 		wp_enqueue_script(
-			'retro-rounders-mathjax',
+			'retro-2-col-mathjax',
 			'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js',
 			array(),
 			null,
@@ -518,15 +545,15 @@ window.MathJax = {
   }
 };
 JS;
-		wp_add_inline_script( 'retro-rounders-mathjax', $mathjax_config, 'before' );
+		wp_add_inline_script( 'retro-2-col-mathjax', $mathjax_config, 'before' );
 	}
 
 	// Lightweight vanilla JS (Back2Top, mobile nav, code copy button)
 	wp_enqueue_script(
-		'retro-rounders-main',
+		'retro-2-col-main',
 		get_template_directory_uri() . '/assets/js/main.js',
 		array(),
-		RR_THEME_VERSION,
+		R2C_THEME_VERSION,
 		true
 	);
 
@@ -535,36 +562,36 @@ JS;
 		wp_enqueue_script( 'comment-reply' );
 	}
 }
-add_action( 'wp_enqueue_scripts', 'retro_rounders_enqueue_assets', 20 );
+add_action( 'wp_enqueue_scripts', 'retro_2_col_enqueue_assets', 20 );
 
 /**
  * Add defer attribute to MathJax script for non-blocking rendering across WP versions
  */
-function retro_rounders_script_loader_tag( $tag, $handle ) {
-	if ( 'retro-rounders-mathjax' === $handle && false === strpos( $tag, 'defer' ) ) {
+function retro_2_col_script_loader_tag( $tag, $handle ) {
+	if ( 'retro-2-col-mathjax' === $handle && false === strpos( $tag, 'defer' ) ) {
 		$tag = str_replace( ' src=', ' defer src=', $tag );
 	}
 	return $tag;
 }
-add_filter( 'script_loader_tag', 'retro_rounders_script_loader_tag', 10, 2 );
+add_filter( 'script_loader_tag', 'retro_2_col_script_loader_tag', 10, 2 );
 
 /**
  * Allow <pre class="..."> and <code class="..."> safely in comments for Prism.js
  */
-function retro_rounders_allow_comment_code_tags( $allowed, $context ) {
+function retro_2_col_allow_comment_code_tags( $allowed, $context ) {
 	if ( 'pre_comment_content' === $context || 'data' === $context ) {
 		$allowed['pre']  = array( 'class' => true );
 		$allowed['code'] = array( 'class' => true );
 	}
 	return $allowed;
 }
-add_filter( 'wp_kses_allowed_html', 'retro_rounders_allow_comment_code_tags', 10, 2 );
+add_filter( 'wp_kses_allowed_html', 'retro_2_col_allow_comment_code_tags', 10, 2 );
 
 /**
  * Support Markdown backticks (`inline` and ```lang ... ```) in comments
  * Runs before wp_filter_kses (priority 5) and preserves LaTeX backslashes properly.
  */
-function retro_rounders_format_comment_code( $comment_content ) {
+function retro_2_col_format_comment_code( $comment_content ) {
 	$content      = wp_unslash( $comment_content );
 	$placeholders = array();
 
@@ -572,7 +599,7 @@ function retro_rounders_format_comment_code( $comment_content ) {
 	$content = preg_replace_callback(
 		'#<(pre|code)\b[^>]*>.*?</\1>#is',
 		function ( $matches ) use ( &$placeholders ) {
-			$key                  = '%%RR_CODE_PROTECT_' . count( $placeholders ) . '%%';
+			$key                  = '%%R2C_CODE_PROTECT_' . count( $placeholders ) . '%%';
 			$placeholders[ $key ] = $matches[0];
 			return $key;
 		},
@@ -587,7 +614,7 @@ function retro_rounders_format_comment_code( $comment_content ) {
 			$lang     = $raw_lang ? preg_replace( '/[^a-z0-9_-]/', '', $raw_lang ) : 'none';
 			$code     = htmlspecialchars( $matches[2], ENT_NOQUOTES, 'UTF-8' );
 			$html     = '<pre class="language-' . $lang . '"><code class="language-' . $lang . '">' . $code . '</code></pre>';
-			$key      = '%%RR_CODE_PROTECT_' . count( $placeholders ) . '%%';
+			$key      = '%%R2C_CODE_PROTECT_' . count( $placeholders ) . '%%';
 			$placeholders[ $key ] = $html;
 			return $key;
 		},
@@ -611,33 +638,33 @@ function retro_rounders_format_comment_code( $comment_content ) {
 
 	return wp_slash( $content );
 }
-add_filter( 'pre_comment_content', 'retro_rounders_format_comment_code', 5 );
+add_filter( 'pre_comment_content', 'retro_2_col_format_comment_code', 5 );
 
 /**
  * Customizer Settings (Width, Browser Chrome, Profile, Blogroll, License/Custom HTML, Meta, Prism, MathJax & Fonts)
  */
-function retro_rounders_customize_register( $wp_customize ) {
+function retro_2_col_customize_register( $wp_customize ) {
 	$wp_customize->add_section(
-		'rr_theme_options',
+		'r2c_theme_options',
 		array(
-			'title'    => __( 'Retro Rounders Settings', 'retro-rounders' ),
+			'title'    => __( 'Retro 2-Col Settings', 'retro-2-col' ),
 			'priority' => 30,
 		)
 	);
 
 	// Container Narrow Width (720px - 1040px)
 	$wp_customize->add_setting(
-		'rr_container_width',
+		'r2c_container_width',
 		array(
 			'default'           => 880,
 			'sanitize_callback' => 'absint',
 		)
 	);
 	$wp_customize->add_control(
-		'rr_container_width',
+		'r2c_container_width',
 		array(
-			'label'       => __( 'Traditional Narrow Width (px, e.g. 760 - 920)', 'retro-rounders' ),
-			'section'     => 'rr_theme_options',
+			'label'       => __( 'Traditional Narrow Width (px, e.g. 760 - 920)', 'retro-2-col' ),
+			'section'     => 'r2c_theme_options',
 			'type'        => 'number',
 			'input_attrs' => array(
 				'min'  => 720,
@@ -649,269 +676,269 @@ function retro_rounders_customize_register( $wp_customize ) {
 
 	// Browser Top Bar Label
 	$wp_customize->add_setting(
-		'rr_browser_label',
+		'r2c_browser_label',
 		array(
 			'default'           => 'Browser',
 			'sanitize_callback' => 'sanitize_text_field',
 		)
 	);
 	$wp_customize->add_control(
-		'rr_browser_label',
+		'r2c_browser_label',
 		array(
-			'label'   => __( 'Top Browser Bar Title', 'retro-rounders' ),
-			'section' => 'rr_theme_options',
+			'label'   => __( 'Top Browser Bar Title', 'retro-2-col' ),
+			'section' => 'r2c_theme_options',
 			'type'    => 'text',
 		)
 	);
 
 	// Footer Status Text
 	$wp_customize->add_setting(
-		'rr_status_text',
+		'r2c_status_text',
 		array(
 			'default'           => 'researcher ready',
 			'sanitize_callback' => 'sanitize_text_field',
 		)
 	);
 	$wp_customize->add_control(
-		'rr_status_text',
+		'r2c_status_text',
 		array(
-			'label'   => __( 'Bottom Status Bar Text', 'retro-rounders' ),
-			'section' => 'rr_theme_options',
+			'label'   => __( 'Bottom Status Bar Text', 'retro-2-col' ),
+			'section' => 'r2c_theme_options',
 			'type'    => 'text',
 		)
 	);
 
-	// Rounders Profile Card Toggle
+	// Sidebar Profile Card Toggle
 	$wp_customize->add_setting(
-		'rr_show_profile',
+		'r2c_show_profile',
 		array(
 			'default'           => true,
 			'sanitize_callback' => 'wp_validate_boolean',
 		)
 	);
 	$wp_customize->add_control(
-		'rr_show_profile',
+		'r2c_show_profile',
 		array(
-			'label'   => __( 'Show Rounders About Me Profile Card in Sidebar', 'retro-rounders' ),
-			'section' => 'rr_theme_options',
+			'label'   => __( 'Show About Me Profile Card in Sidebar', 'retro-2-col' ),
+			'section' => 'r2c_theme_options',
 			'type'    => 'checkbox',
 		)
 	);
 
 	// Profile Bio
 	$wp_customize->add_setting(
-		'rr_profile_bio',
+		'r2c_profile_bio',
 		array(
 			'default'           => '',
 			'sanitize_callback' => 'sanitize_textarea_field',
 		)
 	);
 	$wp_customize->add_control(
-		'rr_profile_bio',
+		'r2c_profile_bio',
 		array(
-			'label'   => __( 'Sidebar Profile Bio (defaults to Admin Bio if empty)', 'retro-rounders' ),
-			'section' => 'rr_theme_options',
+			'label'   => __( 'Sidebar Profile Bio (defaults to Admin Bio if empty)', 'retro-2-col' ),
+			'section' => 'r2c_theme_options',
 			'type'    => 'textarea',
 		)
 	);
 
 	// Standalone Sidebar Friend Links / Blogroll Toggle
 	$wp_customize->add_setting(
-		'rr_show_blogroll',
+		'r2c_show_blogroll',
 		array(
 			'default'           => true,
 			'sanitize_callback' => 'wp_validate_boolean',
 		)
 	);
 	$wp_customize->add_control(
-		'rr_show_blogroll',
+		'r2c_show_blogroll',
 		array(
-			'label'   => __( 'Show Standalone Blogroll (Friend Links) Block in Sidebar', 'retro-rounders' ),
-			'section' => 'rr_theme_options',
+			'label'   => __( 'Show Standalone Blogroll (Friend Links) Block in Sidebar', 'retro-2-col' ),
+			'section' => 'r2c_theme_options',
 			'type'    => 'checkbox',
 		)
 	);
 
 	// Blogroll Block Title
 	$wp_customize->add_setting(
-		'rr_blogroll_title',
+		'r2c_blogroll_title',
 		array(
 			'default'           => 'Blogroll',
 			'sanitize_callback' => 'sanitize_text_field',
 		)
 	);
 	$wp_customize->add_control(
-		'rr_blogroll_title',
+		'r2c_blogroll_title',
 		array(
-			'label'   => __( 'Sidebar Blogroll Block Title', 'retro-rounders' ),
-			'section' => 'rr_theme_options',
+			'label'   => __( 'Sidebar Blogroll Block Title', 'retro-2-col' ),
+			'section' => 'r2c_theme_options',
 			'type'    => 'text',
 		)
 	);
 
 	// Sidebar License / Custom HTML Block Toggle
 	$wp_customize->add_setting(
-		'rr_show_custom_html',
+		'r2c_show_custom_html',
 		array(
 			'default'           => true,
 			'sanitize_callback' => 'wp_validate_boolean',
 		)
 	);
 	$wp_customize->add_control(
-		'rr_show_custom_html',
+		'r2c_show_custom_html',
 		array(
-			'label'   => __( 'Show Sidebar License / Custom HTML Block (CC BY-SA 4.0 default)', 'retro-rounders' ),
-			'section' => 'rr_theme_options',
+			'label'   => __( 'Show Sidebar License / Custom HTML Block (CC BY-NC-SA 4.0 default)', 'retro-2-col' ),
+			'section' => 'r2c_theme_options',
 			'type'    => 'checkbox',
 		)
 	);
 
 	// Sidebar License / Custom HTML Title
 	$wp_customize->add_setting(
-		'rr_custom_html_title',
+		'r2c_custom_html_title',
 		array(
 			'default'           => 'License',
 			'sanitize_callback' => 'sanitize_text_field',
 		)
 	);
 	$wp_customize->add_control(
-		'rr_custom_html_title',
+		'r2c_custom_html_title',
 		array(
-			'label'   => __( 'Sidebar License / Custom HTML Block Title', 'retro-rounders' ),
-			'section' => 'rr_theme_options',
+			'label'   => __( 'Sidebar License / Custom HTML Block Title', 'retro-2-col' ),
+			'section' => 'r2c_theme_options',
 			'type'    => 'text',
 		)
 	);
 
-	// Sidebar Custom HTML Content (defaults to CC BY-SA 4.0 when empty)
+	// Sidebar Custom HTML Content (defaults to CC BY-NC-SA 4.0 when empty)
 	$wp_customize->add_setting(
-		'rr_sidebar_custom_html',
+		'r2c_sidebar_custom_html',
 		array(
 			'default'           => '',
-			'sanitize_callback' => 'retro_rounders_sanitize_custom_html',
+			'sanitize_callback' => 'retro_2_col_sanitize_custom_html',
 		)
 	);
 	$wp_customize->add_control(
-		'rr_sidebar_custom_html',
+		'r2c_sidebar_custom_html',
 		array(
-			'label'       => __( 'Sidebar Custom HTML (leave empty for default CC BY-SA 4.0 badge)', 'retro-rounders' ),
-			'description' => __( 'Enter any custom HTML (e.g. license notice, badges, Mastodon rel="me", visitor counter).', 'retro-rounders' ),
-			'section'     => 'rr_theme_options',
+			'label'       => __( 'Sidebar Custom HTML (leave empty for default CC BY-NC-SA 4.0 badge)', 'retro-2-col' ),
+			'description' => __( 'Enter any custom HTML (e.g. license notice, badges, Mastodon rel="me", visitor counter).', 'retro-2-col' ),
+			'section'     => 'r2c_theme_options',
 			'type'        => 'textarea',
 		)
 	);
 
 	// Sidebar Login / Logout (Meta) Block Toggle
 	$wp_customize->add_setting(
-		'rr_show_meta_box',
+		'r2c_show_meta_box',
 		array(
 			'default'           => true,
 			'sanitize_callback' => 'wp_validate_boolean',
 		)
 	);
 	$wp_customize->add_control(
-		'rr_show_meta_box',
+		'r2c_show_meta_box',
 		array(
-			'label'   => __( 'Show Sidebar Account / Meta Block (Login / Logout)', 'retro-rounders' ),
-			'section' => 'rr_theme_options',
+			'label'   => __( 'Show Sidebar Account / Meta Block (Login / Logout)', 'retro-2-col' ),
+			'section' => 'r2c_theme_options',
 			'type'    => 'checkbox',
 		)
 	);
 
 	// Sidebar Meta Block Title
 	$wp_customize->add_setting(
-		'rr_meta_box_title',
+		'r2c_meta_box_title',
 		array(
 			'default'           => 'Meta',
 			'sanitize_callback' => 'sanitize_text_field',
 		)
 	);
 	$wp_customize->add_control(
-		'rr_meta_box_title',
+		'r2c_meta_box_title',
 		array(
-			'label'   => __( 'Sidebar Account / Meta Block Title', 'retro-rounders' ),
-			'section' => 'rr_theme_options',
+			'label'   => __( 'Sidebar Account / Meta Block Title', 'retro-2-col' ),
+			'section' => 'r2c_theme_options',
 			'type'    => 'text',
 		)
 	);
 
 	// Prism.js Toggle
 	$wp_customize->add_setting(
-		'rr_enable_prism',
+		'r2c_enable_prism',
 		array(
 			'default'           => true,
 			'sanitize_callback' => 'wp_validate_boolean',
 		)
 	);
 	$wp_customize->add_control(
-		'rr_enable_prism',
+		'r2c_enable_prism',
 		array(
-			'label'   => __( 'Enable Matched Prism.js Code Highlighting', 'retro-rounders' ),
-			'section' => 'rr_theme_options',
+			'label'   => __( 'Enable Matched Prism.js Code Highlighting', 'retro-2-col' ),
+			'section' => 'r2c_theme_options',
 			'type'    => 'checkbox',
 		)
 	);
 
 	// MathJax v3 Toggle
 	$wp_customize->add_setting(
-		'rr_enable_mathjax',
+		'r2c_enable_mathjax',
 		array(
 			'default'           => true,
 			'sanitize_callback' => 'wp_validate_boolean',
 		)
 	);
 	$wp_customize->add_control(
-		'rr_enable_mathjax',
+		'r2c_enable_mathjax',
 		array(
-			'label'   => __( 'Enable MathJax v3 (LaTeX Formulas in Posts & Comments)', 'retro-rounders' ),
-			'section' => 'rr_theme_options',
+			'label'   => __( 'Enable MathJax v3 (LaTeX Formulas in Posts & Comments)', 'retro-2-col' ),
+			'section' => 'r2c_theme_options',
 			'type'    => 'checkbox',
 		)
 	);
 
-	// Google Fonts Toggle (turn off for pure local system fonts)
+	// Bunny Fonts Toggle (turn off for pure local system fonts)
 	$wp_customize->add_setting(
-		'rr_enable_google_fonts',
+		'r2c_enable_bunny_fonts',
 		array(
 			'default'           => true,
 			'sanitize_callback' => 'wp_validate_boolean',
 		)
 	);
 	$wp_customize->add_control(
-		'rr_enable_google_fonts',
+		'r2c_enable_bunny_fonts',
 		array(
-			'label'   => __( 'Load Google Fonts (Archivo Black / Space Grotesk / Space Mono)', 'retro-rounders' ),
-			'section' => 'rr_theme_options',
+			'label'   => __( 'Load Bunny Fonts (Archivo Black / Space Grotesk / Space Mono)', 'retro-2-col' ),
+			'section' => 'r2c_theme_options',
 			'type'    => 'checkbox',
 		)
 	);
 }
-add_action( 'customize_register', 'retro_rounders_customize_register' );
+add_action( 'customize_register', 'retro_2_col_customize_register' );
 
 /**
- * Custom Rounders-Style Comment Callback
+ * Custom Threaded Comment Callback
  */
-function retro_rounders_comment_callback( $comment, $args, $depth ) {
+function retro_2_col_comment_callback( $comment, $args, $depth ) {
 	$GLOBALS['comment'] = $comment;
 	$post_author_id     = get_post_field( 'post_author', $comment->comment_post_ID );
 	$is_post_author     = ( (int) $comment->user_id === (int) $post_author_id && (int) $post_author_id > 0 );
 	?>
-	<li id="comment-<?php comment_ID(); ?>" <?php comment_class( 'rr-comment-item' ); ?>>
-		<article class="rr-comment-card">
-			<header class="rr-comment-meta-bar">
-				<div class="rr-comment-author-wrap">
-					<?php echo get_avatar( $comment, 56, '', '', array( 'class' => 'rr-comment-avatar' ) ); ?>
-					<span class="rr-comment-author-name"><?php comment_author_link(); ?></span>
+	<li id="comment-<?php comment_ID(); ?>" <?php comment_class( 'r2c-comment-item' ); ?>>
+		<article class="r2c-comment-card">
+			<header class="r2c-comment-meta-bar">
+				<div class="r2c-comment-author-wrap">
+					<?php echo get_avatar( $comment, 56, '', '', array( 'class' => 'r2c-comment-avatar' ) ); ?>
+					<span class="r2c-comment-author-name"><?php comment_author_link(); ?></span>
 					<?php if ( $is_post_author ) : ?>
-						<span class="rr-author-badge"><?php esc_html_e( 'Author', 'retro-rounders' ); ?></span>
+						<span class="r2c-author-badge"><?php esc_html_e( 'Author', 'retro-2-col' ); ?></span>
 					<?php endif; ?>
 				</div>
-				<a class="rr-comment-time" href="<?php echo esc_url( get_comment_link( $comment->comment_ID ) ); ?>">
+				<a class="r2c-comment-time" href="<?php echo esc_url( get_comment_link( $comment->comment_ID ) ); ?>">
 					<time datetime="<?php comment_time( 'c' ); ?>">
 						<?php
 						printf(
 							/* translators: 1: date, 2: time */
-							esc_html__( '%1$s %2$s', 'retro-rounders' ),
+							esc_html__( '%1$s %2$s', 'retro-2-col' ),
 							esc_html( get_comment_date() ),
 							esc_html( get_comment_time() )
 						);
@@ -920,26 +947,26 @@ function retro_rounders_comment_callback( $comment, $args, $depth ) {
 				</a>
 			</header>
 
-			<div class="rr-comment-body">
+			<div class="r2c-comment-body">
 				<?php if ( '0' === $comment->comment_approved ) : ?>
-					<p class="rr-comment-awaiting"><?php esc_html_e( 'Your comment is awaiting moderation.', 'retro-rounders' ); ?></p>
+					<p class="r2c-comment-awaiting"><?php esc_html_e( 'Your comment is awaiting moderation.', 'retro-2-col' ); ?></p>
 				<?php endif; ?>
 
-				<div class="rr-comment-text">
+				<div class="r2c-comment-text">
 					<?php comment_text(); ?>
 				</div>
 			</div>
 
-			<footer class="rr-comment-actions">
+			<footer class="r2c-comment-actions">
 				<?php
-				edit_comment_link( __( 'Edit', 'retro-rounders' ), '', '' );
+				edit_comment_link( __( 'Edit', 'retro-2-col' ), '', '' );
 				comment_reply_link(
 					array_merge(
 						$args,
 						array(
 							'depth'      => $depth,
 							'max_depth'  => $args['max_depth'],
-							'reply_text' => __( 'Reply ↩', 'retro-rounders' ),
+							'reply_text' => __( 'Reply ↩', 'retro-2-col' ),
 						)
 					)
 				);

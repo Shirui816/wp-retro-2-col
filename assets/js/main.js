@@ -2,8 +2,8 @@
   'use strict';
 
   /* 1. Mobile Folder-Tab Menu Toggle */
-  var navToggle = document.querySelector('.rr-nav-toggle');
-  var navMenu   = document.querySelector('.rr-tabs-menu');
+  var navToggle = document.querySelector('.r2c-nav-toggle');
+  var navMenu   = document.querySelector('.r2c-tabs-menu');
   if (navToggle && navMenu) {
     navToggle.addEventListener('click', function () {
       var expanded = navToggle.getAttribute('aria-expanded') === 'true';
@@ -13,8 +13,8 @@
   }
 
   /* 2. Retro Browser Back2Top with Live Scroll Progress */
-  var backBtn      = document.getElementById('rr-back2top');
-  var progressBar  = backBtn ? backBtn.querySelector('.rr-back2top-progress') : null;
+  var backBtn      = document.getElementById('r2c-back2top');
+  var progressBar  = backBtn ? backBtn.querySelector('.r2c-back2top-progress') : null;
   var ticking      = false;
 
   function updateBackToTop() {
@@ -51,9 +51,9 @@
   }
 
   /* 3. Retro Code Window Wrapper & Copy Button for Prism / Gutenberg Code Blocks */
-  var codeBlocks = document.querySelectorAll('.rr-entry-content pre, .rr-comment-body pre');
+  var codeBlocks = document.querySelectorAll('.r2c-entry-content pre, .r2c-comment-body pre');
   codeBlocks.forEach(function (pre) {
-    if (pre.parentElement && pre.parentElement.classList.contains('rr-code-window')) {
+    if (pre.parentElement && pre.parentElement.classList.contains('r2c-code-window')) {
       return;
     }
 
@@ -68,19 +68,19 @@
     }
 
     var wrapper = document.createElement('div');
-    wrapper.className = 'rr-code-window';
+    wrapper.className = 'r2c-code-window';
 
     var header = document.createElement('div');
-    header.className = 'rr-code-header';
+    header.className = 'r2c-code-header';
     header.innerHTML =
-      '<div class="rr-code-header-left">' +
-        '<span class="rr-code-dots" aria-hidden="true"><span></span><span></span><span></span></span>' +
-        '<span class="rr-code-lang">' + lang + '</span>' +
+      '<div class="r2c-code-header-left">' +
+        '<span class="r2c-code-dots" aria-hidden="true"><span></span><span></span><span></span></span>' +
+        '<span class="r2c-code-lang">' + lang + '</span>' +
       '</div>';
 
     var copyBtn = document.createElement('button');
     copyBtn.type = 'button';
-    copyBtn.className = 'rr-code-copy';
+    copyBtn.className = 'r2c-code-copy';
     copyBtn.textContent = 'COPY';
     copyBtn.addEventListener('click', function () {
       var text = codeEl ? codeEl.innerText : pre.innerText;

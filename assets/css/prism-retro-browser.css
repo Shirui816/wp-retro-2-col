@@ -3,7 +3,7 @@
  * Palette synced directly with sample.jpg Panel 2 (dark viewport #272427 + pastel accents)
  */
 
-.rr-code-window {
+.r2c-code-window {
   margin: 1.25em 0;
   border: 1.5px solid #231F20;
   background: #272427;
@@ -11,7 +11,7 @@
   overflow: hidden;
 }
 
-.rr-code-header {
+.r2c-code-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -24,18 +24,18 @@
   font-weight: 700;
 }
 
-.rr-code-header-left {
+.r2c-code-header-left {
   display: flex;
   align-items: center;
   gap: 7px;
 }
 
-.rr-code-dots {
+.r2c-code-dots {
   display: inline-flex;
   gap: 4px;
 }
 
-.rr-code-dots span {
+.r2c-code-dots span {
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -43,16 +43,16 @@
   display: inline-block;
 }
 
-.rr-code-dots span:nth-child(1) { background: #F5A9CB; }
-.rr-code-dots span:nth-child(2) { background: #F6D28B; }
-.rr-code-dots span:nth-child(3) { background: #BEE089; }
+.r2c-code-dots span:nth-child(1) { background: #F5A9CB; }
+.r2c-code-dots span:nth-child(2) { background: #F6D28B; }
+.r2c-code-dots span:nth-child(3) { background: #BEE089; }
 
-.rr-code-lang {
+.r2c-code-lang {
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
-.rr-code-copy {
+.r2c-code-copy {
   padding: 1px 8px;
   background: #FAF3DC;
   border: 1px solid #231F20;
@@ -63,18 +63,18 @@
   cursor: pointer;
 }
 
-.rr-code-copy:hover {
+.r2c-code-copy:hover {
   background: #BEE089;
 }
 
-.rr-code-copy.is-copied {
+.r2c-code-copy.is-copied {
   background: #F5A9CB;
 }
 
 /* Base Prism Code Block */
 code[class*="language-"],
 pre[class*="language-"],
-.rr-code-window pre {
+.r2c-code-window pre {
   color: #FAF3DC;
   background: #272427;
   font-family: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -90,7 +90,7 @@ pre[class*="language-"],
 }
 
 pre[class*="language-"],
-.rr-code-window pre {
+.r2c-code-window pre {
   padding: 14px 16px;
   margin: 0;
   overflow-x: auto;
@@ -98,8 +98,8 @@ pre[class*="language-"],
 }
 
 /* Standalone pre without JS wrapper fallback */
-.rr-entry-content > pre[class*="language-"],
-.rr-entry-content > pre.wp-block-code {
+.r2c-entry-content > pre[class*="language-"],
+.r2c-entry-content > pre.wp-block-code {
   margin: 1.25em 0;
   border: 1.5px solid #231F20;
   box-shadow: 2px 2px 0 #231F20;
@@ -192,13 +192,13 @@ code[class*="language-"] ::selection {
 }
 
 /* Subtle dark scrollbar for code blocks */
-.rr-code-window pre::-webkit-scrollbar {
+.r2c-code-window pre::-webkit-scrollbar {
   height: 8px;
 }
-.rr-code-window pre::-webkit-scrollbar-track {
+.r2c-code-window pre::-webkit-scrollbar-track {
   background: #1D1A1D;
 }
-.rr-code-window pre::-webkit-scrollbar-thumb {
+.r2c-code-window pre::-webkit-scrollbar-thumb {
   background: #9B9AC8;
   border: 1px solid #231F20;
 }

@@ -2,18 +2,18 @@
 /**
  * Search Results Template (Researcher Style)
  *
- * @package Retro_Rounders
+ * @package Retro_2_Col
  */
 
 get_header();
 ?>
-<main id="main-content" class="rr-main">
-	<header class="rr-archive-banner">
+<main id="main-content" class="r2c-main">
+	<header class="r2c-archive-banner">
 		<h1>
 			<?php
 			printf(
 				/* translators: %s: search query */
-				esc_html__( 'RESEARCHER // %s', 'retro-rounders' ),
+				esc_html__( 'RESEARCHER // %s', 'retro-2-col' ),
 				'<span>' . esc_html( get_search_query() ) . '</span>'
 			);
 			?>
@@ -30,12 +30,12 @@ get_header();
 			get_template_part( 'template-parts/content' );
 		endwhile;
 		?>
-		<nav class="rr-pagination" aria-label="<?php esc_attr_e( 'Search pagination', 'retro-rounders' ); ?>">
+		<nav class="r2c-pagination" aria-label="<?php esc_attr_e( 'Search pagination', 'retro-2-col' ); ?>">
 			<?php
 			echo paginate_links(
 				array(
-					'prev_text' => __( '← Prev', 'retro-rounders' ),
-					'next_text' => __( 'Next →', 'retro-rounders' ),
+					'prev_text' => __( '← Prev', 'retro-2-col' ),
+					'next_text' => __( 'Next →', 'retro-2-col' ),
 				)
 			);
 			?>

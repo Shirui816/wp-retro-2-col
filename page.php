@@ -2,31 +2,31 @@
 /**
  * Static Page Template
  *
- * @package Retro_Rounders
+ * @package Retro_2_Col
  */
 
 get_header();
 ?>
-<main id="main-content" class="rr-main">
+<main id="main-content" class="r2c-main">
 	<?php
 	while ( have_posts() ) :
 		the_post();
 		?>
-		<article id="post-<?php the_ID(); ?>" <?php post_class( 'rr-post' ); ?>>
-			<div class="rr-post-topbar">
-				<span><?php esc_html_e( 'PAGE', 'retro-rounders' ); ?></span>
-				<?php edit_post_link( __( 'Edit', 'retro-rounders' ) ); ?>
+		<article id="post-<?php the_ID(); ?>" <?php post_class( 'r2c-post' ); ?>>
+			<div class="r2c-post-topbar">
+				<span><?php esc_html_e( 'PAGE', 'retro-2-col' ); ?></span>
+				<?php edit_post_link( __( 'Edit', 'retro-2-col' ) ); ?>
 			</div>
-			<div class="rr-post-body">
-				<header class="rr-post-header">
-					<h1 class="rr-post-title"><?php the_title(); ?></h1>
+			<div class="r2c-post-body">
+				<header class="r2c-post-header">
+					<h1 class="r2c-post-title"><?php the_title(); ?></h1>
 				</header>
-				<div class="rr-entry-content">
+				<div class="r2c-entry-content">
 					<?php
 					the_content();
 					wp_link_pages(
 						array(
-							'before' => '<div class="rr-pagination" style="margin-top:14px;">' . esc_html__( 'Pages:', 'retro-rounders' ),
+							'before' => '<div class="r2c-pagination" style="margin-top:14px;">' . esc_html__( 'Pages:', 'retro-2-col' ),
 							'after'  => '</div>',
 						)
 					);

@@ -1,0 +1,2212 @@
+/*
+Theme Name: Retro 2-Col
+Theme URI: https://example.com/retro-2-col
+Author: Custom Retro Design
+Author URI: https://example.com
+Description: A lightweight, zero-Bootstrap, two-column narrow WordPress theme combining classic narrow two-column blog functionality (rich threaded comments, profile & multi-module sidebar) with a retro pastel browser UI aesthetic and matching Prism.js syntax highlighting.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: retro-2-col
+Tags: two-columns, right-sidebar, custom-menu, threaded-comments, blog, retro, lightweight
+*/
+
+/* ==========================================================================
+   1. Design Tokens (80s Glossy Pop / Memphis Palette & Narrow Proportions)
+   ========================================================================== */
+:root {
+  /* Clean Bright Surfaces */
+  --r2c-cream:       #FFF0F4; /* Window main canvas: crisp blush pink */
+  --r2c-cream-light: #FFFFFF; /* Elevated post & widget cards: pure white */
+
+  /* 80s High-Saturation Glossy Pop Accents (zero muddy grey) */
+  --r2c-coral:       #FF4163; /* Signature 80s coral red (site title, sticky, badges) */
+  --r2c-orange:      #FF8669; /* Bright coral tangerine (browser toolbar) */
+  --r2c-apricot:     #FFD064; /* Sunny yellow (desktop backdrop, date ribbons, frames) */
+  --r2c-pink:        #FF90AE; /* Candy bubblegum pink (author comments, blogroll, tags) */
+  --r2c-lime:        #38D9FF; /* Electric cyan (titlebar, primary buttons, progress bar) */
+  --r2c-lavender:    #E29BFF; /* Memphis bright lilac (widget headers, comments, code bar) */
+  --r2c-lavender-lt: #F4D1FF; /* Crisp light lilac */
+
+  /* Sharp Deep Plum-Black Ink & Midnight Viewport */
+  --r2c-ink:         #1A0A22; /* Crisp borders, display titles, main ink */
+  --r2c-ink-soft:    #5A4266; /* Secondary text, timestamps */
+  --r2c-dark-screen: #1D1029; /* Dark media & Prism code block viewport */
+
+  /* Layout: Traditional narrow two-column blog container */
+  --r2c-max-width:     880px;
+  --r2c-sidebar-width: 244px;
+  --r2c-gap:           18px;
+  --r2c-border:        1.5px solid var(--r2c-ink);
+  --r2c-border-thin:   1px solid var(--r2c-ink);
+  --r2c-shadow:        2px 2px 0 var(--r2c-ink);
+  --r2c-radius:        3px;
+
+  /* Typography */
+  --r2c-font-display: "Archivo Black", "Space Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --r2c-font-body:    "Space Grotesk", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --r2c-font-mono:    "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* ==========================================================================
+   2. Lightweight Reset & Base
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 15px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  padding: 20px 14px 36px;
+  background-color: #FFD064;
+  /* Bright 80s pop white dot backdrop */
+  background-image: radial-gradient(rgba(255, 255, 255, 0.58) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  color: var(--r2c-ink);
+  font-family: var(--r2c-font-body);
+  line-height: 1.72;
+  word-wrap: break-word;
+}
+
+a {
+  color: var(--r2c-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+a:hover,
+a:focus-visible {
+  background-color: var(--r2c-lime);
+  outline: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--r2c-font-display);
+  color: var(--r2c-ink);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin-top: 1.35em;
+  margin-bottom: 0.55em;
+}
+
+p {
+  margin: 0 0 1.05em;
+}
+
+hr {
+  border: 0;
+  border-top: var(--r2c-border);
+  margin: 1.5em 0;
+}
+
+blockquote {
+  margin: 1.2em 0;
+  padding: 12px 16px;
+  background: var(--r2c-apricot);
+  border: var(--r2c-border);
+  border-left-width: 5px;
+  font-size: 0.96em;
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2em 0;
+  font-size: 0.92em;
+  background: var(--r2c-cream-light);
+}
+
+th, td {
+  border: var(--r2c-border-thin);
+  padding: 7px 10px;
+  text-align: left;
+}
+
+th {
+  background: var(--r2c-lavender);
+  font-weight: 700;
+}
+
+.screen-reader-text {
+  border: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  word-wrap: normal !important;
+}
+
+/* ==========================================================================
+   3. Retro Browser Window Outer Shell
+   ========================================================================== */
+.r2c-browser-window {
+  max-width: var(--r2c-max-width);
+  margin: 0 auto;
+  background-color: var(--r2c-cream);
+  /* Subtle 80s Memphis geometric pop wallpaper (circles, triangles, squares) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='%23FF90AE' fill-opacity='0.14'%3E%3Ccircle cx='20' cy='22' r='11'/%3E%3Cpolygon points='72,10 86,34 58,34'/%3E%3Crect x='54' y='58' width='20' height='20' transform='rotate(18 64 68)'/%3E%3Cpolygon points='18,62 32,84 6,84'/%3E%3Ccircle cx='84' cy='78' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+  border: 2px solid var(--r2c-ink);
+  box-shadow: 6px 6px 0 var(--r2c-ink);
+}
+
+/* Top Title Bar (Electric Cyan) */
+.r2c-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background-color: var(--r2c-lime);
+  color: var(--r2c-ink);
+  border-bottom: var(--r2c-border);
+  font-size: 0.85rem;
+  font-weight: 700;
+  user-select: none;
+}
+
+.r2c-titlebar-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.r2c-window-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.r2c-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: var(--r2c-border-thin);
+  display: inline-block;
+}
+
+.r2c-dot--pink    { background: var(--r2c-coral); }
+.r2c-dot--apricot { background: var(--r2c-apricot); }
+.r2c-dot--lime    { background: var(--r2c-lavender); }
+
+/* Toolbar + Folder Tabs Bar (Coral Tangerine) */
+.r2c-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px 0;
+  background-color: var(--r2c-orange);
+  border-bottom: var(--r2c-border);
+  flex-wrap: wrap;
+}
+
+.r2c-toolbar-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  flex-shrink: 0;
+}
+
+.r2c-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--r2c-ink);
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.r2c-icon-btn:hover {
+  background: var(--r2c-cream);
+  border-color: var(--r2c-ink);
+}
+
+/* Folder-style Navigation Tabs */
+.r2c-nav-wrap {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+}
+
+.r2c-nav-toggle {
+  display: none;
+  margin-bottom: 6px;
+  padding: 3px 10px;
+  font-family: var(--r2c-font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--r2c-lime);
+  border: var(--r2c-border-thin);
+  color: var(--r2c-ink);
+  cursor: pointer;
+}
+
+.r2c-tabs-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: flex-end;
+}
+
+.r2c-tabs-menu > li {
+  position: relative;
+}
+
+.r2c-tabs-menu > li > a {
+  display: block;
+  padding: 6px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  background-color: var(--r2c-cream-light);
+  color: var(--r2c-ink);
+  border: var(--r2c-border);
+  border-bottom: 0;
+  border-top-left-radius: 7px;
+  border-top-right-radius: 7px;
+  position: relative;
+  top: 1.5px;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+/* Inactive folder tabs use distinct pastel hues so active cream tab stands out */
+.r2c-tabs-menu > li:nth-child(3n+1) > a { background-color: var(--r2c-lime); }
+.r2c-tabs-menu > li:nth-child(3n+2) > a { background-color: var(--r2c-pink); }
+.r2c-tabs-menu > li:nth-child(3n+3) > a { background-color: var(--r2c-lavender-lt); }
+
+/* Active / Current Tab merges seamlessly with the #FFF0F4 blush canvas */
+.r2c-tabs-menu > li.current-menu-item > a,
+.r2c-tabs-menu > li.current_page_item > a,
+.r2c-tabs-menu > li.r2c-tab-current > a {
+  background-color: var(--r2c-cream);
+  box-shadow: 0 2px 0 var(--r2c-cream);
+}
+
+.r2c-tabs-menu > li.r2c-tab-current > a {
+  max-width: 210px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* External link tabs in top bar show subtle ↗ indicator (opens in _blank) */
+.r2c-tabs-menu > li.r2c-tab-external > a::after {
+  content: " ↗";
+  font-family: var(--r2c-font-mono);
+  font-size: 0.72em;
+  opacity: 0.78;
+}
+
+/* Pure color-change hover — zero padding/height shift */
+.r2c-tabs-menu > li > a:hover,
+.r2c-tabs-menu > li > a:focus-visible {
+  background-color: var(--r2c-apricot);
+  color: var(--r2c-ink);
+}
+
+.r2c-tabs-menu > li.current-menu-item > a:hover,
+.r2c-tabs-menu > li.current_page_item > a:hover {
+  background-color: var(--r2c-cream);
+}
+
+/* Submenu dropdowns (classic clean retro) */
+.r2c-tabs-menu .sub-menu {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  min-width: 165px;
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  background: var(--r2c-cream);
+  border: var(--r2c-border);
+  box-shadow: var(--r2c-shadow);
+  z-index: 40;
+}
+
+.r2c-tabs-menu li:hover > .sub-menu,
+.r2c-tabs-menu li:focus-within > .sub-menu {
+  display: block;
+}
+
+.r2c-tabs-menu .sub-menu a {
+  display: block;
+  padding: 5px 12px;
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+
+.r2c-tabs-menu .sub-menu a:hover {
+  background: var(--r2c-apricot);
+}
+
+.r2c-toolbar-arrows {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 6px;
+  flex-shrink: 0;
+}
+
+/* Site Masthead Banner (like LAN.CINEMA/MOVIES & RESEARCHER) */
+.r2c-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px 14px;
+  border-bottom: var(--r2c-border);
+  background: transparent;
+}
+
+.r2c-brand {
+  min-width: 0;
+}
+
+.r2c-site-title {
+  margin: 0;
+  font-family: var(--r2c-font-display);
+  font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+.r2c-site-title a {
+  color: var(--r2c-coral);
+  text-shadow: 2px 2px 0 var(--r2c-ink);
+  text-decoration: none;
+  display: inline-block;
+  padding: 2px 0;
+}
+
+.r2c-site-title a:hover {
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-color: var(--r2c-lime);
+  text-decoration-thickness: 4px;
+}
+
+.r2c-site-tagline {
+  margin: 5px 0 0;
+  font-family: var(--r2c-font-mono);
+  font-size: 0.78rem;
+  color: var(--r2c-ink-soft);
+}
+
+.r2c-masthead-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: var(--r2c-coral);
+  color: #FFFFFF;
+  border: var(--r2c-border);
+  box-shadow: 2px 2px 0 var(--r2c-ink);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   4. Two-Column Layout (CSS Grid, Zero Bootstrap)
+   ========================================================================== */
+.r2c-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--r2c-sidebar-width);
+  gap: var(--r2c-gap);
+  padding: 18px 20px 26px;
+  align-items: start;
+}
+
+.r2c-main {
+  min-width: 0;
+}
+
+.r2c-sidebar {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   5. Posts & Narrow Editorial Article Cards
+   ========================================================================== */
+.r2c-archive-banner {
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: var(--r2c-lime);
+  border: var(--r2c-border);
+}
+
+.r2c-archive-banner h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+}
+
+.r2c-archive-desc {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+}
+
+.r2c-post {
+  margin-bottom: 22px;
+  background: var(--r2c-cream-light);
+  border: var(--r2c-border);
+  box-shadow: 3px 3px 0 var(--r2c-ink);
+}
+
+.r2c-post:last-of-type {
+  margin-bottom: 18px;
+}
+
+/* Date Ribbon across top of post */
+.r2c-post-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 12px;
+  background: var(--r2c-apricot);
+  border-bottom: var(--r2c-border);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.r2c-post.sticky .r2c-post-topbar {
+  background: var(--r2c-coral);
+  color: #FFFFFF;
+}
+
+.r2c-post.sticky .r2c-post-topbar a {
+  color: #FFFFFF;
+}
+
+.r2c-post-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.r2c-sticky-tag {
+  padding: 1px 6px;
+  background: var(--r2c-ink);
+  color: var(--r2c-cream);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.r2c-post-body {
+  padding: 16px 18px 14px;
+}
+
+.r2c-post-title {
+  margin: 0 0 8px;
+  font-size: 1.38rem;
+  line-height: 1.28;
+}
+
+.r2c-post-title a {
+  text-decoration: none;
+}
+
+.r2c-post-title a:hover {
+  background: var(--r2c-apricot);
+}
+
+.r2c-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--r2c-ink);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.76rem;
+  color: var(--r2c-ink-soft);
+}
+
+.r2c-post-meta a {
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.r2c-post-meta a:hover {
+  background: var(--r2c-lime);
+}
+
+.r2c-post-thumb {
+  margin: 0 0 14px;
+  border: var(--r2c-border);
+  background: var(--r2c-dark-screen);
+  overflow: hidden;
+}
+
+.r2c-post-thumb img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.r2c-entry-content {
+  font-size: 0.98rem;
+}
+
+.r2c-entry-content h2 {
+  font-size: 1.2rem;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--r2c-ink);
+}
+
+.r2c-entry-content h3 {
+  font-size: 1.05rem;
+}
+
+.r2c-entry-content ul,
+.r2c-entry-content ol {
+  padding-left: 1.4em;
+  margin: 0 0 1.05em;
+}
+
+.r2c-entry-content li {
+  margin-bottom: 0.35em;
+}
+
+/* Inline code */
+.r2c-entry-content :not(pre) > code,
+.r2c-comment-text :not(pre) > code {
+  font-family: var(--r2c-font-mono);
+  font-size: 0.86em;
+  padding: 1px 5px;
+  background: var(--r2c-apricot);
+  border: 1px solid var(--r2c-ink);
+  border-radius: 2px;
+}
+
+/* Post Footer (tags & comment action bar) */
+.r2c-post-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--r2c-cream);
+  border-top: var(--r2c-border);
+  font-size: 0.8rem;
+}
+
+.r2c-tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.r2c-tags-list a {
+  display: inline-block;
+  padding: 1px 7px;
+  background: var(--r2c-lavender-lt);
+  border: var(--r2c-border-thin);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.72rem;
+  text-decoration: none;
+}
+
+.r2c-tags-list a:nth-child(3n+1) { background: var(--r2c-pink); }
+.r2c-tags-list a:nth-child(3n+2) { background: var(--r2c-lime); }
+.r2c-tags-list a:nth-child(3n+3) { background: var(--r2c-apricot); }
+
+.r2c-tags-list a:hover {
+  background: var(--r2c-ink);
+  color: var(--r2c-cream);
+}
+
+.r2c-read-more {
+  display: inline-block;
+  padding: 3px 10px;
+  background: var(--r2c-lime);
+  border: var(--r2c-border-thin);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.r2c-read-more:hover {
+  background: var(--r2c-coral);
+  color: #FFFFFF;
+}
+
+/* Post Pagination & Single Prev/Next */
+.r2c-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.r2c-pagination .page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 9px;
+  background: var(--r2c-cream-light);
+  border: var(--r2c-border);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.r2c-pagination .page-numbers.current {
+  background: var(--r2c-ink);
+  color: var(--r2c-cream);
+}
+
+.r2c-pagination .page-numbers:hover:not(.current):not(.dots) {
+  background: var(--r2c-lime);
+}
+
+.r2c-post-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.r2c-post-nav a {
+  display: block;
+  padding: 10px 12px;
+  background: var(--r2c-cream-light);
+  border: var(--r2c-border);
+  text-decoration: none;
+  font-size: 0.84rem;
+}
+
+.r2c-post-nav a:hover {
+  background: var(--r2c-apricot);
+}
+
+.r2c-post-nav-label {
+  display: block;
+  font-family: var(--r2c-font-mono);
+  font-size: 0.7rem;
+  color: var(--r2c-ink-soft);
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.r2c-post-nav-next {
+  text-align: right;
+}
+
+/* ==========================================================================
+   6. Right Sidebar & Retro Widgets
+   ========================================================================== */
+.r2c-widget {
+  padding: 11px 12px;
+  background: var(--r2c-cream-light);
+  border: var(--r2c-border);
+  box-shadow: 3px 3px 0 var(--r2c-ink);
+  font-size: 0.86rem;
+  overflow: hidden;
+}
+
+/* Reset Gutenberg Block Widget wrappers so titlebars bleed flush to all card borders */
+.r2c-widget .wp-block-group,
+.r2c-widget .wp-block-group__inner-container,
+.r2c-widget .wp-block-search {
+  margin: 0;
+  padding: 0;
+}
+
+.r2c-widget .wp-block-group__inner-container > * + *,
+.r2c-widget .wp-block-group > * + * {
+  margin-block-start: 0;
+}
+
+/* Unified Retro Titlebar for Classic Widgets AND Gutenberg Block Widgets (Search, Recent Posts, Recent Comments, etc.) */
+.r2c-widget .r2c-widget-title,
+.r2c-widget .wp-block-search__label,
+.r2c-widget > :is(h2, h3, h4):first-child,
+.r2c-widget .wp-block-group > :is(h2, h3, h4):first-child,
+.r2c-widget .wp-block-group__inner-container > :is(h2, h3, h4):first-child,
+.r2c-widget :is(h2, h3, h4).wp-block-heading {
+  display: block;
+  width: auto !important;
+  margin: -11px -12px 11px !important;
+  padding: 6px 11px !important;
+  font-family: var(--r2c-font-display) !important;
+  font-size: 0.86rem !important;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--r2c-ink);
+  border-bottom: var(--r2c-border);
+  background-color: var(--r2c-apricot);
+}
+
+/* Cycle sidebar widget header colors across BOTH Classic & Block Widgets */
+.r2c-sidebar .r2c-widget:nth-child(4n+1) :is(.r2c-widget-title, .wp-block-search__label, .wp-block-heading),
+.r2c-sidebar .r2c-widget:nth-child(4n+1) > :is(h2, h3, h4):first-child,
+.r2c-sidebar .r2c-widget:nth-child(4n+1) .wp-block-group > :is(h2, h3, h4):first-child,
+.r2c-sidebar .r2c-widget:nth-child(4n+1) .wp-block-group__inner-container > :is(h2, h3, h4):first-child {
+  background-color: var(--r2c-lavender);
+}
+
+.r2c-sidebar .r2c-widget:nth-child(4n+2) :is(.r2c-widget-title, .wp-block-search__label, .wp-block-heading),
+.r2c-sidebar .r2c-widget:nth-child(4n+2) > :is(h2, h3, h4):first-child,
+.r2c-sidebar .r2c-widget:nth-child(4n+2) .wp-block-group > :is(h2, h3, h4):first-child,
+.r2c-sidebar .r2c-widget:nth-child(4n+2) .wp-block-group__inner-container > :is(h2, h3, h4):first-child {
+  background-color: var(--r2c-lime);
+}
+
+.r2c-sidebar .r2c-widget:nth-child(4n+3) :is(.r2c-widget-title, .wp-block-search__label, .wp-block-heading),
+.r2c-sidebar .r2c-widget:nth-child(4n+3) > :is(h2, h3, h4):first-child,
+.r2c-sidebar .r2c-widget:nth-child(4n+3) .wp-block-group > :is(h2, h3, h4):first-child,
+.r2c-sidebar .r2c-widget:nth-child(4n+3) .wp-block-group__inner-container > :is(h2, h3, h4):first-child {
+  background-color: var(--r2c-pink);
+}
+
+.r2c-sidebar .r2c-widget:nth-child(4n+4) :is(.r2c-widget-title, .wp-block-search__label, .wp-block-heading),
+.r2c-sidebar .r2c-widget:nth-child(4n+4) > :is(h2, h3, h4):first-child,
+.r2c-sidebar .r2c-widget:nth-child(4n+4) .wp-block-group > :is(h2, h3, h4):first-child,
+.r2c-sidebar .r2c-widget:nth-child(4n+4) .wp-block-group__inner-container > :is(h2, h3, h4):first-child {
+  background-color: var(--r2c-apricot);
+}
+
+.r2c-profile-card {
+  background: var(--r2c-cream-light);
+}
+
+/* Lists in Classic & Block Widgets (ul + ol for wp-block-latest-comments) */
+.r2c-widget ul,
+.r2c-widget ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.r2c-widget li {
+  margin: 0;
+  padding: 5px 0;
+  border-bottom: 1px dashed rgba(26, 10, 34, 0.3);
+  line-height: 1.45;
+}
+
+.r2c-widget li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.r2c-widget li a {
+  text-decoration: none;
+}
+
+.r2c-widget li a:hover {
+  background: var(--r2c-apricot);
+}
+
+/* WordPress Core Search Block (matches RESEARCHER search bar 1:1) */
+.r2c-widget .wp-block-search__inside-wrapper {
+  display: flex;
+  align-items: stretch;
+  border: var(--r2c-border) !important;
+  background: var(--r2c-cream-light);
+  padding: 0 !important;
+  gap: 0;
+}
+
+.r2c-widget .wp-block-search__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0 !important;
+  background: transparent;
+  padding: 6px 8px;
+  font-family: var(--r2c-font-body);
+  font-size: 0.84rem;
+  color: var(--r2c-ink);
+  line-height: 1.4;
+}
+
+.r2c-widget .wp-block-search__input:focus {
+  outline: none;
+  background: #FFFFFF;
+}
+
+.r2c-widget .wp-block-search__button {
+  flex-shrink: 0;
+  margin: 0 !important;
+  padding: 6px 10px !important;
+  border: 0 !important;
+  border-left: var(--r2c-border) !important;
+  border-radius: 0 !important;
+  background: var(--r2c-lime) !important;
+  color: var(--r2c-ink) !important;
+  font-family: var(--r2c-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.r2c-widget .wp-block-search__button:hover {
+  background: var(--r2c-coral) !important;
+  color: #FFFFFF !important;
+}
+
+/* WordPress Core Latest Comments & Latest Posts Blocks */
+.r2c-widget ol.wp-block-latest-comments {
+  padding-left: 0 !important;
+  margin: 0 !important;
+}
+
+.r2c-widget .wp-block-latest-comments__comment {
+  margin: 0 !important;
+  padding: 6px 0 !important;
+  line-height: 1.45;
+  border-bottom: 1px dashed rgba(26, 10, 34, 0.3);
+}
+
+.r2c-widget .wp-block-latest-comments__comment:last-child {
+  border-bottom: 0;
+  padding-bottom: 0 !important;
+}
+
+.r2c-widget .wp-block-latest-comments__comment-meta {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  margin-left: 0 !important;
+}
+
+.r2c-widget .wp-block-latest-comments__comment-author {
+  font-weight: 700;
+}
+
+.r2c-widget .wp-block-latest-comments__comment-date,
+.r2c-widget .wp-block-latest-posts__post-date {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--r2c-font-mono);
+  font-size: 0.7rem;
+  color: var(--r2c-ink-soft);
+}
+
+.r2c-widget .wp-block-latest-comments__comment-excerpt p {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--r2c-ink-soft);
+}
+
+/* Sidebar "About Me" Profile Card */
+.r2c-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.r2c-profile-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: var(--r2c-border);
+  background: var(--r2c-apricot);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.r2c-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.r2c-profile-name {
+  font-family: var(--r2c-font-display);
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.r2c-profile-role {
+  font-family: var(--r2c-font-mono);
+  font-size: 0.7rem;
+  color: var(--r2c-ink-soft);
+}
+
+.r2c-profile-bio {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+/* RESEARCHER-style Search Form (Panel 1) */
+.r2c-search-form {
+  display: flex;
+  align-items: stretch;
+  border: var(--r2c-border);
+  background: var(--r2c-cream-light);
+}
+
+.r2c-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 6px 8px;
+  font-family: var(--r2c-font-body);
+  font-size: 0.84rem;
+  color: var(--r2c-ink);
+}
+
+.r2c-search-input:focus {
+  outline: none;
+  background: #FFFFFF;
+}
+
+.r2c-search-btn {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border: 0;
+  border-left: var(--r2c-border);
+  background: var(--r2c-lime);
+  color: var(--r2c-ink);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.r2c-search-btn:hover {
+  background: var(--r2c-coral);
+  color: #FFFFFF;
+}
+
+/* Tag Cloud in Sidebar */
+.tagcloud,
+.wp-block-tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+}
+
+.tagcloud a,
+.wp-block-tag-cloud a {
+  font-size: 0.75rem !important;
+  font-family: var(--r2c-font-mono);
+  padding: 2px 7px;
+  border: var(--r2c-border-thin);
+  background: var(--r2c-cream);
+  text-decoration: none;
+}
+
+.tagcloud a:hover,
+.wp-block-tag-cloud a:hover {
+  background: var(--r2c-lime);
+}
+
+/* Standalone Sidebar Friend Links / Blogroll Block */
+.r2c-blogroll-widget .r2c-widget-title {
+  background: var(--r2c-pink) !important;
+}
+
+.r2c-blogroll-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.r2c-blogroll-list li {
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(26, 10, 34, 0.3);
+}
+
+.r2c-blogroll-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.r2c-blogroll-list a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.r2c-blogroll-list a:hover {
+  background: var(--r2c-lime);
+}
+
+.r2c-blogroll-list .r2c-tab-external > a::after {
+  content: "↗";
+  font-family: var(--r2c-font-mono);
+  font-size: 0.74rem;
+  color: var(--r2c-ink-soft);
+}
+
+.r2c-ext-arrow {
+  font-family: var(--r2c-font-mono);
+  font-size: 0.74rem;
+  color: var(--r2c-ink-soft);
+  flex-shrink: 0;
+}
+
+.r2c-blogroll-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--r2c-ink-soft);
+}
+
+.r2c-blogroll-admin-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--r2c-ink-soft);
+}
+
+/* Sidebar Brief Archive "View Full Archive" Link */
+.r2c-widget-more-link {
+  margin: 9px 0 0;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(26, 10, 34, 0.35);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.r2c-widget-more-link a {
+  text-decoration: none;
+}
+
+/* Sidebar License / Custom HTML Block (CC BY-NC-SA 4.0 Default) */
+.r2c-license-widget .r2c-widget-title {
+  background: var(--r2c-apricot) !important;
+}
+
+.r2c-cc-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.r2c-cc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  align-self: flex-start;
+  padding: 3px 6px;
+  background: var(--r2c-cream);
+  border: var(--r2c-border);
+  box-shadow: 2px 2px 0 var(--r2c-ink);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.r2c-cc-badge:hover {
+  background: var(--r2c-lime);
+}
+
+.r2c-cc-pill {
+  display: inline-block;
+  padding: 1px 4px;
+  background: var(--r2c-ink);
+  color: var(--r2c-cream);
+  font-size: 0.66rem;
+  line-height: 1.2;
+}
+
+.r2c-cc-pill--by { background: var(--r2c-lavender); color: var(--r2c-ink); border: 1px solid var(--r2c-ink); }
+.r2c-cc-pill--nc { background: var(--r2c-apricot); color: var(--r2c-ink); border: 1px solid var(--r2c-ink); }
+.r2c-cc-pill--sa { background: var(--r2c-pink); color: var(--r2c-ink); border: 1px solid var(--r2c-ink); }
+
+.r2c-cc-ver {
+  margin-left: 2px;
+  color: var(--r2c-ink);
+}
+
+.r2c-cc-text {
+  margin: 0;
+  font-size: 0.77rem;
+  line-height: 1.5;
+  color: var(--r2c-ink-soft);
+}
+
+/* Sidebar Account / Meta (Login / Logout) Block */
+.r2c-meta-widget .r2c-widget-title {
+  background: var(--r2c-lavender) !important;
+}
+
+.r2c-meta-user {
+  margin: 0 0 8px;
+  padding: 4px 7px;
+  background: var(--r2c-lime);
+  border: var(--r2c-border-thin);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.74rem;
+}
+
+.r2c-meta-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================================================
+   6B. Full Archive Page (All Posts by Year + Categories + Tags)
+   ========================================================================== */
+.r2c-archive-intro {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: var(--r2c-ink-soft);
+}
+
+.r2c-archive-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.r2c-stat-pill {
+  padding: 7px 8px;
+  border: var(--r2c-border);
+  text-align: center;
+  font-family: var(--r2c-font-mono);
+  line-height: 1.2;
+}
+
+.r2c-stat-pill strong {
+  display: block;
+  font-family: var(--r2c-font-display);
+  font-size: 1.15rem;
+  margin-bottom: 2px;
+}
+
+.r2c-stat-pill span {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.r2c-stat-pill--lime     { background: var(--r2c-lime); }
+.r2c-stat-pill--pink     { background: var(--r2c-pink); }
+.r2c-stat-pill--apricot  { background: var(--r2c-apricot); }
+.r2c-stat-pill--lavender { background: var(--r2c-lavender-lt); }
+
+.r2c-year-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  padding: 8px 10px;
+  background: var(--r2c-cream);
+  border: var(--r2c-border-thin);
+}
+
+.r2c-year-jump-label {
+  font-family: var(--r2c-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.r2c-year-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--r2c-cream-light);
+  border: var(--r2c-border-thin);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.r2c-year-pill:hover {
+  background: var(--r2c-lime);
+}
+
+.r2c-archive-section {
+  margin-top: 18px;
+}
+
+.r2c-archive-section-title {
+  margin: 0 0 10px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--r2c-ink);
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.r2c-archive-chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.r2c-archive-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  background: var(--r2c-cream);
+  border: var(--r2c-border-thin);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.r2c-archive-chip:hover {
+  background: var(--r2c-apricot);
+}
+
+.r2c-archive-chip-count {
+  padding: 0 5px;
+  background: var(--r2c-ink);
+  color: var(--r2c-cream);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.68rem;
+}
+
+.r2c-archive-year-group {
+  margin-bottom: 18px;
+}
+
+.r2c-archive-year-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 6px;
+  padding: 4px 10px;
+  background: var(--r2c-apricot);
+  border: var(--r2c-border);
+  font-size: 0.92rem;
+}
+
+.r2c-archive-year-count {
+  font-family: var(--r2c-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.r2c-archive-post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.r2c-archive-post-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 4px;
+  border-bottom: 1px dashed rgba(26, 10, 34, 0.3);
+  font-size: 0.88rem;
+}
+
+.r2c-archive-post-row:last-child {
+  border-bottom: 0;
+}
+
+.r2c-archive-post-date {
+  flex-shrink: 0;
+  width: 54px;
+  font-family: var(--r2c-font-mono);
+  font-size: 0.74rem;
+  color: var(--r2c-ink-soft);
+}
+
+.r2c-archive-post-link {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.r2c-archive-post-link:hover {
+  background: var(--r2c-lime);
+}
+
+.r2c-archive-post-meta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--r2c-font-mono);
+  font-size: 0.7rem;
+}
+
+.r2c-archive-post-cat {
+  padding: 1px 5px;
+  background: var(--r2c-lavender-lt);
+  border: 1px solid var(--r2c-ink);
+  text-decoration: none;
+}
+
+.r2c-archive-post-comments {
+  color: var(--r2c-ink-soft);
+}
+
+/* ==========================================================================
+   7. Threaded Comments System (Threaded, Author Highlight, Pingbacks)
+   ========================================================================== */
+.r2c-comments-area {
+  margin-top: 22px;
+  background: var(--r2c-cream-light);
+  border: var(--r2c-border);
+  box-shadow: 3px 3px 0 var(--r2c-ink);
+}
+
+.r2c-comments-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: var(--r2c-lavender);
+  border-bottom: var(--r2c-border);
+}
+
+.r2c-comments-title {
+  margin: 0;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.r2c-comments-count-pill {
+  padding: 2px 8px;
+  background: var(--r2c-cream);
+  border: var(--r2c-border-thin);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.r2c-comments-inner {
+  padding: 16px;
+}
+
+.r2c-comment-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.r2c-comment-list .children {
+  list-style: none;
+  margin: 10px 0 0 22px;
+  padding: 0 0 0 12px;
+  border-left: 1.5px solid var(--r2c-ink);
+}
+
+.r2c-comment-item {
+  margin-bottom: 14px;
+}
+
+.r2c-comment-card {
+  border: var(--r2c-border);
+  background: #FFFFFF;
+}
+
+/* Post Author Highlight */
+.bypostauthor > .r2c-comment-card {
+  background: #FFF6FA;
+}
+
+.bypostauthor > .r2c-comment-card .r2c-comment-meta-bar {
+  background: var(--r2c-pink);
+}
+
+.r2c-comment-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--r2c-apricot);
+  border-bottom: var(--r2c-border-thin);
+  font-size: 0.8rem;
+}
+
+.r2c-comment-author-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.r2c-comment-avatar {
+  width: 28px;
+  height: 28px;
+  border: var(--r2c-border-thin);
+  border-radius: 2px;
+  background: var(--r2c-cream);
+  flex-shrink: 0;
+}
+
+.r2c-comment-author-name {
+  font-weight: 700;
+}
+
+.r2c-author-badge {
+  padding: 1px 5px;
+  background: var(--r2c-ink);
+  color: var(--r2c-cream);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+}
+
+.r2c-comment-time {
+  font-family: var(--r2c-font-mono);
+  font-size: 0.72rem;
+  color: var(--r2c-ink-soft);
+  text-decoration: none;
+}
+
+.r2c-comment-body {
+  padding: 11px 12px;
+  font-size: 0.91rem;
+}
+
+.r2c-comment-body p:last-child {
+  margin-bottom: 0;
+}
+
+.r2c-comment-awaiting {
+  margin: 0 0 8px;
+  padding: 4px 8px;
+  background: var(--r2c-lime);
+  border: var(--r2c-border-thin);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.74rem;
+}
+
+.r2c-comment-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 5px 10px;
+  border-top: 1px dashed rgba(26, 10, 34, 0.35);
+  background: var(--r2c-cream);
+}
+
+.comment-reply-link,
+.r2c-comment-edit-link {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--r2c-lime);
+  border: var(--r2c-border-thin);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.comment-reply-link:hover {
+  background: var(--r2c-coral);
+  color: #FFFFFF;
+}
+
+/* Pingbacks / Trackbacks Box */
+.r2c-pingbacks {
+  margin: 18px 0;
+  padding: 10px 12px;
+  background: var(--r2c-cream);
+  border: var(--r2c-border-thin);
+}
+
+.r2c-pingbacks-title {
+  margin: 0 0 6px;
+  font-family: var(--r2c-font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.r2c-pingbacks ol {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.84rem;
+}
+
+/* Comment Form */
+.comment-respond {
+  margin-top: 18px;
+  padding: 14px;
+  background: #FFFFFF;
+  border: var(--r2c-border);
+}
+
+.comment-reply-title {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#cancel-comment-reply-link {
+  font-family: var(--r2c-font-mono);
+  font-size: 0.74rem;
+  padding: 2px 7px;
+  background: var(--r2c-pink);
+  border: var(--r2c-border-thin);
+  text-decoration: none;
+}
+
+.r2c-comment-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.comment-form label {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--r2c-font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.comment-form input[type="text"],
+.comment-form input[type="email"],
+.comment-form input[type="url"],
+.comment-form textarea {
+  width: 100%;
+  padding: 7px 9px;
+  background: var(--r2c-cream-light);
+  border: var(--r2c-border);
+  font-family: var(--r2c-font-body);
+  font-size: 0.9rem;
+  color: var(--r2c-ink);
+}
+
+.comment-form input:focus,
+.comment-form textarea:focus {
+  outline: none;
+  background: #FFFFFF;
+  box-shadow: 2px 2px 0 var(--r2c-lavender);
+}
+
+.comment-form-cookies-consent {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+}
+
+.comment-form-cookies-consent label {
+  display: inline;
+  margin: 0;
+  font-family: var(--r2c-font-body);
+  font-weight: 400;
+}
+
+.form-submit {
+  margin-bottom: 0;
+}
+
+.comment-form .submit {
+  padding: 7px 18px;
+  background: var(--r2c-lime);
+  border: var(--r2c-border);
+  box-shadow: var(--r2c-shadow);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--r2c-ink);
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.14s ease;
+}
+
+.comment-form .submit:hover {
+  background: var(--r2c-coral);
+  color: #FFFFFF;
+}
+
+.comment-form .submit:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+/* Comment Syntax Guide Box (under Post a Comment) */
+.r2c-comment-guide {
+  margin: 0 0 14px;
+  border: var(--r2c-border-thin);
+  background: var(--r2c-cream-light);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.r2c-comment-guide-head {
+  padding: 4px 10px;
+  background: var(--r2c-apricot);
+  border-bottom: var(--r2c-border-thin);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.r2c-comment-guide-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.r2c-comment-guide-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.r2c-comment-guide-label {
+  font-family: var(--r2c-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--r2c-ink);
+}
+
+.r2c-comment-guide-code {
+  display: inline-block;
+  padding: 2px 6px;
+  background: var(--r2c-cream);
+  border: 1px solid rgba(26, 10, 34, 0.55);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.r2c-comment-guide-note {
+  margin: 0;
+  padding: 5px 10px;
+  border-top: 1px dashed rgba(26, 10, 34, 0.35);
+  font-size: 0.75rem;
+  color: var(--r2c-ink-soft);
+}
+
+/* MathJax Narrow-Column Responsive Safety */
+mjx-container {
+  max-width: 100%;
+}
+
+mjx-container[display="true"] {
+  display: block !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px;
+  margin: 0.9em 0 !important;
+}
+
+/* ==========================================================================
+   8. Retro Browser Status Bar Footer
+   ========================================================================== */
+.r2c-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 14px;
+  background: var(--r2c-apricot);
+  border-top: var(--r2c-border);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.75rem;
+}
+
+.r2c-statusbar-left,
+.r2c-statusbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.r2c-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--r2c-coral);
+  border: 1px solid var(--r2c-ink);
+  display: inline-block;
+}
+
+/* ==========================================================================
+   9. Redesigned Back2Top (Mini Retro Browser Window + Scroll Progress Bar)
+   ========================================================================== */
+.r2c-back2top {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 90;
+  width: 48px;
+  padding: 0;
+  background: var(--r2c-apricot);
+  border: var(--r2c-border);
+  box-shadow: 3px 3px 0 var(--r2c-ink);
+  color: var(--r2c-ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, background-color 0.14s ease;
+}
+
+.r2c-back2top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.r2c-back2top:hover {
+  background: var(--r2c-pink);
+}
+
+.r2c-back2top:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--r2c-ink);
+}
+
+/* Mini browser chrome strip inside Back2Top */
+.r2c-back2top-bar {
+  height: 11px;
+  background: var(--r2c-lavender);
+  border-bottom: var(--r2c-border-thin);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Live scroll-progress fill inside the mini title bar */
+.r2c-back2top-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: var(--r2c-lime);
+  transition: width 0.08s linear;
+}
+
+.r2c-back2top-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 0 4px;
+  line-height: 1;
+}
+
+.r2c-back2top-label {
+  margin-top: 2px;
+  font-family: var(--r2c-font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   10. 404 Error Panel & WordPress Alignment Helpers
+   ========================================================================== */
+.r2c-404-box {
+  padding: 28px 20px;
+  text-align: center;
+  background: var(--r2c-cream-light);
+  border: var(--r2c-border);
+}
+
+.r2c-404-code {
+  margin: 0 0 8px;
+  font-family: var(--r2c-font-display);
+  font-size: 3.2rem;
+  line-height: 1;
+}
+
+.aligncenter { margin: 1em auto; display: block; }
+.alignleft   { float: left; margin: 0.4em 1.2em 0.8em 0; }
+.alignright  { float: right; margin: 0.4em 0 0.8em 1.2em; }
+
+.wp-caption {
+  max-width: 100%;
+  border: var(--r2c-border-thin);
+  background: var(--r2c-cream);
+  padding: 5px;
+  margin-bottom: 1em;
+}
+
+.wp-caption-text {
+  margin: 5px 0 0;
+  font-family: var(--r2c-font-mono);
+  font-size: 0.74rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   10B. Post Content Image Frames (Single Retro Frame, Zero Double Borders)
+   ========================================================================== */
+.r2c-entry-content :where(img:not(.emoji):not(.wp-smiley)) {
+  margin: 1.25em auto;
+  padding: 6px;
+  background: var(--r2c-apricot);
+  border: var(--r2c-border);
+  box-shadow: 3px 3px 0 var(--r2c-ink);
+  transition: background-color 0.14s ease;
+}
+
+.r2c-entry-content figure.wp-block-image,
+.r2c-entry-content .wp-block-image > figure,
+.r2c-entry-content .wp-caption {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.25em auto;
+  padding: 6px;
+  background: var(--r2c-apricot);
+  border: var(--r2c-border);
+  box-shadow: 3px 3px 0 var(--r2c-ink);
+  transition: background-color 0.14s ease;
+}
+
+/* Prevent outer wrapper div.wp-block-image from drawing a second frame */
+.r2c-entry-content div.wp-block-image {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.r2c-entry-content figure.wp-block-image img,
+.r2c-entry-content .wp-block-image > figure img,
+.r2c-entry-content .wp-caption img {
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  border: var(--r2c-border-thin);
+  box-shadow: none;
+}
+
+.r2c-entry-content figure.wp-block-image.alignleft,
+.r2c-entry-content .wp-block-image > figure.alignleft,
+.r2c-entry-content .wp-caption.alignleft {
+  margin: 0.4em 1.2em 0.9em 0;
+}
+
+.r2c-entry-content figure.wp-block-image.alignright,
+.r2c-entry-content .wp-block-image > figure.alignright,
+.r2c-entry-content .wp-caption.alignright {
+  margin: 0.4em 0 0.9em 1.2em;
+}
+
+.r2c-entry-content figure.wp-block-image figcaption,
+.r2c-entry-content .wp-block-image > figure figcaption,
+.r2c-entry-content .wp-caption .wp-caption-text {
+  margin: 6px 0 0;
+  padding-top: 5px;
+  border-top: 1px dashed rgba(26, 10, 34, 0.35);
+  font-family: var(--r2c-font-mono);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--r2c-ink);
+}
+
+.r2c-entry-content .wp-block-gallery figure.wp-block-image {
+  width: auto;
+  margin: 0;
+  padding: 4px;
+  box-shadow: 2px 2px 0 var(--r2c-ink);
+}
+
+.r2c-entry-content a:has(> img):hover {
+  background: transparent;
+}
+
+.r2c-entry-content :where(a:hover > img:not(.emoji):not(.wp-smiley)),
+.r2c-entry-content figure.wp-block-image:has(a:hover),
+.r2c-entry-content .wp-block-image > figure:has(a:hover),
+.r2c-entry-content .wp-caption:has(a:hover) {
+  background: var(--r2c-pink);
+}
+
+.r2c-entry-content img.emoji,
+.r2c-entry-content img.wp-smiley {
+  display: inline;
+  margin: 0 0.1em;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* ==========================================================================
+   11. Lightweight Responsive Breakpoints (Zero Framework)
+   ========================================================================== */
+@media (max-width: 760px) {
+  body {
+    padding: 8px 6px 24px;
+  }
+
+  .r2c-workspace {
+    grid-template-columns: 1fr;
+    padding: 14px 12px 20px;
+  }
+
+  .r2c-masthead {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 14px 12px;
+  }
+
+  .r2c-nav-toggle {
+    display: inline-block;
+  }
+
+  .r2c-tabs-menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 8px;
+  }
+
+  .r2c-tabs-menu.is-open {
+    display: flex;
+  }
+
+  .r2c-tabs-menu > li > a {
+    border-bottom: var(--r2c-border);
+    border-radius: 3px;
+    top: 0;
+  }
+
+  .r2c-tabs-menu .sub-menu {
+    position: static;
+    box-shadow: none;
+    margin-top: 3px;
+    padding-left: 10px;
+  }
+
+  .r2c-tabs-menu > li.r2c-tab-current > a {
+    max-width: none;
+  }
+
+  .r2c-tabs-menu > li.current-menu-item > a,
+  .r2c-tabs-menu > li.current_page_item > a {
+    box-shadow: none;
+  }
+
+  .r2c-archive-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .r2c-archive-post-row {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+
+  .r2c-comment-guide-list {
+    grid-template-columns: 1fr;
+  }
+
+  .r2c-comment-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .r2c-comment-list .children {
+    margin-left: 10px;
+    padding-left: 8px;
+  }
+
+  .r2c-post-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .r2c-back2top {
+    right: 12px;
+    bottom: 14px;
+    width: 42px;
+  }
+}
+
+/* ==========================================================================
+   12. 80s Glossy Pop Prism.js Code Theme (Scoped to override default Prism CSS)
+   ========================================================================== */
+.r2c-browser-window .r2c-code-window {
+  border: 1.5px solid #1A0A22;
+  background: #1D1029;
+  box-shadow: 3px 3px 0 #1A0A22;
+}
+
+.r2c-browser-window .r2c-code-header {
+  background: #E29BFF;
+  border-bottom: 1.5px solid #1A0A22;
+  color: #1A0A22;
+}
+
+.r2c-browser-window .r2c-code-dots span {
+  border-color: #1A0A22;
+}
+
+.r2c-browser-window .r2c-code-dots span:nth-child(1) { background: #FF4163; }
+.r2c-browser-window .r2c-code-dots span:nth-child(2) { background: #FFD064; }
+.r2c-browser-window .r2c-code-dots span:nth-child(3) { background: #38D9FF; }
+
+.r2c-browser-window .r2c-code-copy {
+  background: #FFFFFF;
+  border-color: #1A0A22;
+  color: #1A0A22;
+}
+
+.r2c-browser-window .r2c-code-copy:hover {
+  background: #38D9FF;
+}
+
+.r2c-browser-window .r2c-code-copy.is-copied {
+  background: #FF4163;
+  color: #FFFFFF;
+}
+
+.r2c-browser-window code[class*="language-"],
+.r2c-browser-window pre[class*="language-"],
+.r2c-browser-window .r2c-code-window pre {
+  color: #FFF5F8;
+  background: #1D1029;
+}
+
+.r2c-browser-window pre[class*="language-"]::selection,
+.r2c-browser-window pre[class*="language-"] ::selection,
+.r2c-browser-window code[class*="language-"]::selection,
+.r2c-browser-window code[class*="language-"] ::selection {
+  background: rgba(255, 65, 99, 0.35);
+  color: #FFFFFF;
+}
+
+.r2c-browser-window .token.comment,
+.r2c-browser-window .token.prolog,
+.r2c-browser-window .token.doctype,
+.r2c-browser-window .token.cdata {
+  color: #C792EA;
+}
+
+.r2c-browser-window .token.punctuation {
+  color: #F4D1FF;
+}
+
+.r2c-browser-window .token.property,
+.r2c-browser-window .token.tag,
+.r2c-browser-window .token.constant,
+.r2c-browser-window .token.symbol,
+.r2c-browser-window .token.deleted,
+.r2c-browser-window .token.atrule,
+.r2c-browser-window .token.attr-value,
+.r2c-browser-window .token.keyword {
+  color: #FF6B8B;
+}
+
+.r2c-browser-window .token.boolean,
+.r2c-browser-window .token.number,
+.r2c-browser-window .token.function,
+.r2c-browser-window .token.class-name {
+  color: #FFD064;
+}
+
+.r2c-browser-window .token.selector,
+.r2c-browser-window .token.attr-name,
+.r2c-browser-window .token.string,
+.r2c-browser-window .token.char,
+.r2c-browser-window .token.builtin,
+.r2c-browser-window .token.inserted {
+  color: #38D9FF;
+}
+
+.r2c-browser-window .token.operator,
+.r2c-browser-window .token.entity,
+.r2c-browser-window .token.url {
+  color: #FF8669;
+}
+
+.r2c-browser-window .token.regex,
+.r2c-browser-window .token.important,
+.r2c-browser-window .token.variable {
+  color: #E29BFF;
+}
+
+.r2c-browser-window .r2c-code-window pre::-webkit-scrollbar-track {
+  background: #14091E;
+}
+
+.r2c-browser-window .r2c-code-window pre::-webkit-scrollbar-thumb {
+  background: #FF90AE;
+  border-color: #1A0A22;
+}
