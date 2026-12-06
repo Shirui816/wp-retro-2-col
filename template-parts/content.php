@@ -68,11 +68,9 @@
 					)
 				);
 			} else {
-				if ( has_excerpt() || strpos( get_the_content(), '<!--more-->' ) !== false ) {
-					the_content( __( 'Continue Reading →', 'retro-2-col' ) );
-				} else {
-					the_excerpt();
-				}
+				// Render full HTML up to <!--more--> (if inserted), or the full post otherwise.
+				// Never fall back to the_excerpt(), which strips HTML tags (breaking blockquotes & <code>$$</code>).
+				the_content( '' );
 			}
 			?>
 		</div>
