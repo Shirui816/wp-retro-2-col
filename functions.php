@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'R2C_THEME_VERSION', '1.0.0' );
+define( 'R2C_THEME_VERSION', '1.1.0' );
 
 /**
  * Enable WordPress Classic Links Manager (Blogroll) for Sidebar

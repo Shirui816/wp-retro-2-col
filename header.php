@@ -32,7 +32,7 @@
 		</div>
 	</div>
 
-	<!-- Row 2: Toolbar Icons + Folder-Style Navigation Tabs -->
+	<!-- Row 2: Toolbar Icons + Firefox-Style Scrollable Folder Tabs -->
 	<div class="r2c-toolbar">
 		<div class="r2c-toolbar-icons">
 			<a class="r2c-icon-btn" href="<?php echo esc_url( home_url( '/' ) ); ?>" title="<?php esc_attr_e( 'Home', 'retro-2-col' ); ?>" aria-label="<?php esc_attr_e( 'Home', 'retro-2-col' ); ?>">
@@ -47,17 +47,14 @@
 		</div>
 
 		<nav class="r2c-nav-wrap" aria-label="<?php esc_attr_e( 'Primary Navigation', 'retro-2-col' ); ?>">
-			<button type="button" class="r2c-nav-toggle" aria-expanded="false">
-				<?php esc_html_e( 'MENU ≡', 'retro-2-col' ); ?>
-			</button>
 			<?php retro_2_col_render_top_tabs(); ?>
 		</nav>
 
-		<div class="r2c-toolbar-arrows" aria-hidden="true">
-			<button type="button" class="r2c-icon-btn" onclick="window.history.back();" title="<?php esc_attr_e( 'Back', 'retro-2-col' ); ?>">
+		<div class="r2c-toolbar-arrows" aria-label="<?php esc_attr_e( 'Scroll tabs', 'retro-2-col' ); ?>">
+			<button type="button" class="r2c-icon-btn r2c-tabs-prev" title="<?php esc_attr_e( 'Scroll tabs left', 'retro-2-col' ); ?>" aria-label="<?php esc_attr_e( 'Scroll tabs left', 'retro-2-col' ); ?>" disabled>
 				<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.5 3L5 8l5.5 5"/></svg>
 			</button>
-			<button type="button" class="r2c-icon-btn" onclick="window.history.forward();" title="<?php esc_attr_e( 'Forward', 'retro-2-col' ); ?>">
+			<button type="button" class="r2c-icon-btn r2c-tabs-next" title="<?php esc_attr_e( 'Scroll tabs right', 'retro-2-col' ); ?>" aria-label="<?php esc_attr_e( 'Scroll tabs right', 'retro-2-col' ); ?>" disabled>
 				<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5.5 3L11 8l-5.5 5"/></svg>
 			</button>
 		</div>

@@ -1,17 +1,17 @@
 /*
 Theme Name: Retro 2-Col
-Theme URI: https://github.com/Shirui816/wp-retro-2-col
-Author: @Nox
-Author URI: https://www.shirui.me/blog
-Description: A lightweight, zero-Bootstrap, two-column narrow WordPress theme combining classic narrow two-column blog functionality (rich threaded comments, profile & multi-module sidebar) with a retro pastel browser UI aesthetic and matching Prism.js syntax highlighting.
-Version: 1.0.0
+Theme URI: https://example.com/retro-2-col
+Author: Custom Retro Design
+Author URI: https://example.com
+Description: A lightweight, zero-Bootstrap, two-column narrow WordPress theme styled in 1960s Space Age & Mod Pop aesthetics (2001: A Space Odyssey pure white fiberglass curves, Eero Aarnio Ball Chair signal red, polished chrome trim, Bridget Riley Op Art geometry, and Deathloop Mod Pop vibrance).
+Version: 2.1.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-License: BSD-3-Clause license
-License URI: https://opensource.org/license/bsd-3-clause
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: retro-2-col
-Tags: two-columns, right-sidebar, custom-menu, threaded-comments, blog, retro, lightweight
+Tags: two-columns, right-sidebar, custom-menu, threaded-comments, blog, space-age, mod-pop, lightweight
 */
 
 /* ==========================================================================
@@ -287,7 +287,7 @@ th {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cpath d='M0 12 Q12 2 24 12 T48 12' fill='none' stroke='%23FFFFFF' stroke-opacity='0.18' stroke-width='1.6'/%3E%3Cpath d='M0 20 Q12 10 24 20 T48 20' fill='none' stroke='%23FFFFFF' stroke-opacity='0.12' stroke-width='1.4'/%3E%3Cpath d='M0 4 Q12 -6 24 4 T48 4' fill='none' stroke='%23FFFFFF' stroke-opacity='0.12' stroke-width='1.4'/%3E%3C/svg%3E");
   background-size: 48px 24px;
   border-bottom: var(--r2c-border);
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .r2c-toolbar-icons {
@@ -327,33 +327,48 @@ th {
   min-width: 0;
 }
 
-.r2c-nav-toggle {
-  display: none;
-  margin-bottom: 8px;
-  padding: 4px 13px;
-  font-family: var(--r2c-font-display);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  background: var(--r2c-signal-red);
-  border: 1.5px solid var(--r2c-white);
-  border-radius: var(--r2c-radius-pill);
-  color: var(--r2c-white);
-  cursor: pointer;
-}
-
 .r2c-tabs-menu {
   list-style: none;
-  margin: 0;
+  margin: 0 0 -2px;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 5px;
   align-items: flex-end;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  position: relative;
+  z-index: 2;
+}
+
+.r2c-tabs-menu::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle Firefox-style overflow edge fade on scrollable tab strip */
+.r2c-tabs-menu.can-scroll-right {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent 100%);
+}
+
+.r2c-tabs-menu.can-scroll-left {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18px);
+  mask-image: linear-gradient(to right, transparent 0, #000 18px);
+}
+
+.r2c-tabs-menu.can-scroll-left.can-scroll-right {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
 }
 
 .r2c-tabs-menu > li {
   position: relative;
+  flex: 0 0 auto;
 }
 
 .r2c-tabs-menu > li > a {
@@ -365,16 +380,17 @@ th {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1.3;
+  white-space: nowrap;
   text-decoration: none;
   background-color: var(--r2c-shell);
   color: var(--r2c-ink);
   border: 2px solid var(--r2c-ink);
-  border-bottom: 0;
+  border-bottom: var(--r2c-border);
   border-top-left-radius: 14px;
   border-top-right-radius: 14px;
   box-shadow: var(--r2c-gloss-cap);
   position: relative;
-  top: 2px;
+  top: 0;
   transition: background-color 0.14s ease, color 0.14s ease;
 }
 
@@ -390,7 +406,8 @@ th {
 .r2c-tabs-menu > li.r2c-tab-current > a {
   background-color: var(--r2c-white);
   color: var(--r2c-ink);
-  box-shadow: inset 0 3px 0 var(--r2c-signal-red), 0 2px 0 var(--r2c-white);
+  box-shadow: inset 0 3px 0 var(--r2c-signal-red);
+  border-bottom-color: var(--r2c-white);
 }
 
 .r2c-tabs-menu > li.r2c-tab-current > a {
@@ -458,11 +475,21 @@ th {
 }
 
 .r2c-toolbar-arrows {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 6px;
   padding-bottom: 8px;
   flex-shrink: 0;
+}
+
+.r2c-toolbar.has-tabs-overflow .r2c-toolbar-arrows {
+  display: flex;
+}
+
+.r2c-toolbar-arrows .r2c-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
 }
 
 /* Pure White Space Lounge Masthead + 60s Mod Racing Stripe Band */
@@ -2294,42 +2321,27 @@ mjx-container[display="true"] {
     padding: 16px 14px 16px;
   }
 
-  .r2c-nav-toggle {
-    display: inline-block;
+  .r2c-toolbar {
+    gap: 6px;
+    padding: 7px 8px 0;
   }
 
-  .r2c-tabs-menu {
-    display: none;
-    width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    padding-bottom: 10px;
+  .r2c-toolbar-icons {
+    gap: 4px;
   }
 
-  .r2c-tabs-menu.is-open {
-    display: flex;
+  .r2c-icon-btn {
+    width: 23px;
+    height: 23px;
   }
 
   .r2c-tabs-menu > li > a {
-    border-bottom: 2px solid var(--r2c-ink);
-    border-radius: var(--r2c-radius-pill);
-    top: 0;
-  }
-
-  .r2c-tabs-menu .sub-menu {
-    position: static;
-    box-shadow: none;
-    margin-top: 4px;
-    padding-left: 10px;
+    padding: 5px 11px;
+    font-size: 0.75rem;
   }
 
   .r2c-tabs-menu > li.r2c-tab-current > a {
-    max-width: none;
-  }
-
-  .r2c-tabs-menu > li.current-menu-item > a,
-  .r2c-tabs-menu > li.current_page_item > a {
-    box-shadow: inset 0 0 0 2px var(--r2c-signal-red);
+    max-width: 165px;
   }
 
   .r2c-archive-stats {

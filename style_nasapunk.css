@@ -1,17 +1,17 @@
 /*
 Theme Name: Retro 2-Col
-Theme URI: https://github.com/Shirui816/wp-retro-2-col
-Author: @Nox
-Author URI: https://www.shirui.me/blog
-Description: A lightweight, zero-Bootstrap, two-column narrow WordPress theme combining classic narrow two-column blog functionality (rich threaded comments, profile & multi-module sidebar) with a retro pastel browser UI aesthetic and matching Prism.js syntax highlighting.
-Version: 1.0.0
+Theme URI: https://example.com/retro-2-col
+Author: Custom Retro Design
+Author URI: https://example.com
+Description: A lightweight, zero-Bootstrap, two-column narrow WordPress theme crafted in high-end Luminous NASA-punk / Constellation Aerospace aesthetics: crisp studio-lit molded white polycarbonate surfaces, translucent orbital navy HUD glass, deep red/orange/gold/cobalt telemetry spectrum, and authentic 1970s wide-stance aerospace typography (Michroma + Share Tech Mono + Barlow).
+Version: 2.4.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-License: BSD-3-Clause license
-License URI: https://opensource.org/license/bsd-3-clause
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: retro-2-col
-Tags: two-columns, right-sidebar, custom-menu, threaded-comments, blog, retro, lightweight
+Tags: two-columns, right-sidebar, custom-menu, threaded-comments, blog, nasapunk, aerospace, lightweight
 */
 
 /* Authentic 1970s Aerospace & Telemetry Typography */
@@ -308,7 +308,7 @@ th {
   background: linear-gradient(180deg, #E8EFF7 0%, #DCE5F2 100%);
   border-bottom: 1px solid var(--r2c-bezel-edge);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .r2c-toolbar-icons {
@@ -351,33 +351,48 @@ th {
   min-width: 0;
 }
 
-.r2c-nav-toggle {
-  display: none;
-  margin-bottom: 8px;
-  padding: 5px 12px;
-  font-family: var(--r2c-font-tech);
-  font-size: 0.82rem;
-  letter-spacing: 0.1em;
-  background: var(--r2c-cobalt);
-  border: 1px solid rgba(15, 27, 46, 0.25);
-  border-radius: 3px;
-  box-shadow: var(--r2c-spec-plaque);
-  color: var(--r2c-white);
-  cursor: pointer;
-}
-
 .r2c-tabs-menu {
   list-style: none;
-  margin: 0;
+  margin: 0 0 -1px;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 5px;
   align-items: flex-end;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  position: relative;
+  z-index: 2;
+}
+
+.r2c-tabs-menu::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle Firefox-style overflow edge fade on scrollable tab strip */
+.r2c-tabs-menu.can-scroll-right {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent 100%);
+}
+
+.r2c-tabs-menu.can-scroll-left {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18px);
+  mask-image: linear-gradient(to right, transparent 0, #000 18px);
+}
+
+.r2c-tabs-menu.can-scroll-left.can-scroll-right {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
 }
 
 .r2c-tabs-menu > li {
   position: relative;
+  flex: 0 0 auto;
 }
 
 .r2c-tabs-menu > li > a {
@@ -389,16 +404,17 @@ th {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   line-height: 1.3;
+  white-space: nowrap;
   text-decoration: none;
   background: linear-gradient(180deg, #F3F7FC 0%, #E7EEF7 100%);
   color: var(--r2c-ink);
   border: 1px solid #C2CFE0;
-  border-bottom: 0;
+  border-bottom: 1px solid var(--r2c-bezel-edge);
   border-top-left-radius: 5px;
   border-top-right-radius: 5px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
   position: relative;
-  top: 1px;
+  top: 0;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -415,7 +431,8 @@ th {
   background: var(--r2c-white);
   color: var(--r2c-ink);
   border-color: var(--r2c-bezel-edge);
-  box-shadow: inset 0 3px 0 var(--r2c-red), 0 2px 0 var(--r2c-white);
+  box-shadow: inset 0 3px 0 var(--r2c-red);
+  border-bottom-color: var(--r2c-white);
 }
 
 .r2c-tabs-menu > li.r2c-tab-current > a {
@@ -438,6 +455,7 @@ th {
   background: var(--r2c-ink);
   color: var(--r2c-white);
   border-color: var(--r2c-ink);
+  border-bottom-color: var(--r2c-bezel-edge);
 }
 
 .r2c-tabs-menu > li > a:hover::after {
@@ -449,6 +467,7 @@ th {
   background: var(--r2c-white);
   color: var(--r2c-red);
   border-color: var(--r2c-bezel-edge);
+  border-bottom-color: var(--r2c-white);
 }
 
 /* Submenu dropdowns (Translucent Frosted White Glass) */
@@ -491,11 +510,21 @@ th {
 }
 
 .r2c-toolbar-arrows {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 5px;
   padding-bottom: 8px;
   flex-shrink: 0;
+}
+
+.r2c-toolbar.has-tabs-overflow .r2c-toolbar-arrows {
+  display: flex;
+}
+
+.r2c-toolbar-arrows .r2c-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
 }
 
 /* Illuminated Pure White Flight-Deck Masthead + Constellation 4-Band Spectrum Bar */
@@ -2386,42 +2415,27 @@ mjx-container[display="true"] {
     padding: 16px 14px 20px;
   }
 
-  .r2c-nav-toggle {
-    display: inline-block;
+  .r2c-toolbar {
+    gap: 6px;
+    padding: 7px 8px 0;
   }
 
-  .r2c-tabs-menu {
-    display: none;
-    width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    padding-bottom: 10px;
+  .r2c-toolbar-icons {
+    gap: 4px;
   }
 
-  .r2c-tabs-menu.is-open {
-    display: flex;
+  .r2c-icon-btn {
+    width: 23px;
+    height: 23px;
   }
 
   .r2c-tabs-menu > li > a {
-    border-bottom: 1px solid #C2CFE0;
-    border-radius: 4px;
-    top: 0;
-  }
-
-  .r2c-tabs-menu .sub-menu {
-    position: static;
-    box-shadow: none;
-    margin-top: 4px;
-    padding-left: 10px;
+    padding: 6px 11px;
+    font-size: 0.78rem;
   }
 
   .r2c-tabs-menu > li.r2c-tab-current > a {
-    max-width: none;
-  }
-
-  .r2c-tabs-menu > li.current-menu-item > a,
-  .r2c-tabs-menu > li.current_page_item > a {
-    box-shadow: inset 4px 0 0 var(--r2c-red);
+    max-width: 165px;
   }
 
   .r2c-archive-stats {
