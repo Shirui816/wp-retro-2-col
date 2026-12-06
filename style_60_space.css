@@ -1,17 +1,17 @@
 /*
 Theme Name: Retro 2-Col
-Theme URI: https://example.com/retro-2-col
-Author: Custom Retro Design
-Author URI: https://example.com
-Description: A lightweight, zero-Bootstrap, two-column narrow WordPress theme styled in 1960s Space Age & Mod Pop aesthetics (2001: A Space Odyssey pure white fiberglass curves, Eero Aarnio Ball Chair signal red, polished chrome trim, Bridget Riley Op Art geometry, and Deathloop Mod Pop vibrance).
-Version: 2.1.0
+Theme URI: https://github.com/shirui816/retro-2-col
+Author: Nox
+Author URI: https://www.shirui.me/blog
+Description: A lightweight, zero-Bootstrap, two-column narrow WordPress theme combining classic narrow two-column blog functionality (rich threaded comments, profile & multi-module sidebar) with a retro pastel browser UI aesthetic and matching Prism.js syntax highlighting.
+Version: 1.1.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-License: GNU General Public License v2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License: The 3-Clause BSD License
+License URI: https://opensource.org/license/bsd-3-clause
 Text Domain: retro-2-col
-Tags: two-columns, right-sidebar, custom-menu, threaded-comments, blog, space-age, mod-pop, lightweight
+Tags: two-columns, right-sidebar, custom-menu, threaded-comments, blog, retro, lightweight
 */
 
 /* ==========================================================================
