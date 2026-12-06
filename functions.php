@@ -430,7 +430,7 @@ function retro_2_col_sanitize_custom_html( $input ) {
 }
 
 /**
- * Check whether current singular post or its comments contain code blocks
+ * Check whether the current view (singular post + comments, or visible posts on home/archive/search) contains code blocks
  */
 function retro_2_col_current_view_has_code() {
 	if ( is_singular() ) {
@@ -457,8 +457,28 @@ function retro_2_col_current_view_has_code() {
 				}
 			}
 		}
-	} elseif ( get_theme_mod( 'r2c_prism_load_everywhere', false ) ) {
-		return true;
+	} else {
+		if ( get_theme_mod( 'r2c_prism_load_everywhere', false ) ) {
+			return true;
+		}
+
+		// Home / archive / search views render full HTML up to <!--more-->, so detect visible code blocks there too
+		global $wp_query;
+		if ( isset( $wp_query->posts ) && is_array( $wp_query->posts ) ) {
+			foreach ( $wp_query->posts as $listed_post ) {
+				if ( ! ( $listed_post instanceof WP_Post ) ) {
+					continue;
+				}
+				$visible = $listed_post->post_content;
+				if ( preg_match( '/<!--more(.*?)?-->/', $visible ) ) {
+					$parts   = preg_split( '/<!--more(.*?)?-->/', $visible, 2 );
+					$visible = isset( $parts[0] ) ? $parts[0] : $visible;
+				}
+				if ( false !== strpos( $visible, '<pre' ) || false !== strpos( $visible, 'wp-block-code' ) || false !== strpos( $visible, 'language-' ) ) {
+					return true;
+				}
+			}
+		}
 	}
 
 	return false;
